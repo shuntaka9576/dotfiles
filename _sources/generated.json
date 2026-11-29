@@ -43,7 +43,7 @@
     },
     "gh-infra": {
         "cargoLock": null,
-        "date": "2026-11-22",
+        "date": "2026-11-29",
         "extract": null,
         "name": "gh-infra",
         "passthru": null,
@@ -55,12 +55,12 @@
             "name": null,
             "owner": "babarot",
             "repo": "gh-infra",
-            "rev": "054afa7f3560add889931b5976587dd175f56242",
-            "sha256": "sha256-kQ9NCcr/BG5B6YEtF1Pr4dZMVB5aEvcfT4wD83KVHt0=",
+            "rev": "40dd9457bff9c0689c00e82f556a4c84a44a9f9e",
+            "sha256": "sha256-JaFnZsSn6dsD9ytKITYmAbVUc17jkDjcmHLqYOEEzRg=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "054afa7f3560add889931b5976587dd175f56242"
+        "version": "40dd9457bff9c0689c00e82f556a4c84a44a9f9e"
     },
     "google-workspace-cli": {
         "cargoLock": null,
