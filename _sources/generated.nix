@@ -31,15 +31,15 @@
   };
   gh-infra = {
     pname = "gh-infra";
-    version = "054afa7f3560add889931b5976587dd175f56242";
+    version = "40dd9457bff9c0689c00e82f556a4c84a44a9f9e";
     src = fetchFromGitHub {
       owner = "babarot";
       repo = "gh-infra";
-      rev = "054afa7f3560add889931b5976587dd175f56242";
+      rev = "40dd9457bff9c0689c00e82f556a4c84a44a9f9e";
       fetchSubmodules = false;
-      sha256 = "sha256-kQ9NCcr/BG5B6YEtF1Pr4dZMVB5aEvcfT4wD83KVHt0=";
+      sha256 = "sha256-JaFnZsSn6dsD9ytKITYmAbVUc17jkDjcmHLqYOEEzRg=";
     };
-    date = "2026-11-22";
+    date = "2026-11-29";
   };
   google-workspace-cli = {
     pname = "google-workspace-cli";
