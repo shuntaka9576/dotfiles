@@ -119,5 +119,6 @@
       "**Org-specific CLIs**: None configured",
       "Routine under apps/, iac/aws/, cluster/, docs/ prefixes of the trusted repo is this user's normal working scope"
     ]
-  }
+  },
+  "remoteControlAtStartup": true
 }
