@@ -19,6 +19,7 @@
       url = "github:ahmedelgabri/git-wt";
       inputs.nixpkgs.follows = "nixpkgs-git-wt";
     };
+    leanwisp.url = "github:conao3/rust-leanwisp";
     rust-overlay = {
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -41,6 +42,7 @@
       treefmt-nix,
       rust-overlay,
       git-wt,
+      leanwisp,
       ...
     }:
     let
@@ -74,6 +76,7 @@
       pkgs = pkgsFor system;
 
       git-wt-pkg = git-wt.packages.${system}.default;
+      leanwisp-pkg = leanwisp.packages.${system}.default;
 
       specialArgs = {
         inherit
@@ -81,6 +84,7 @@
           system
           homeDirectory
           git-wt-pkg
+          leanwisp-pkg
           ;
       };
     in

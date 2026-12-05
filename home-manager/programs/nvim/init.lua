@@ -81,7 +81,20 @@ vim.api.nvim_command("autocmd BufNewFile,BufRead Makefile setlocal noexpandtab")
 -- vim.api.nvim_command("autocmd BufWritePre *.ts,*.tsx :Prettier")
 -- JS/TS 以外は従来通り formatter.nvim でフォーマット
 vim.api.nvim_create_autocmd("BufWritePost", {
-  pattern = { "*.rs", "*.hs", "*.lua", "*.toml", "*.svelte", "*.py", "*.java", "*.c", "*.h", "*.nix", "*.scala" },
+  pattern = {
+    "*.rs",
+    "*.hs",
+    "*.lua",
+    "*.toml",
+    "*.svelte",
+    "*.py",
+    "*.java",
+    "*.c",
+    "*.h",
+    "*.nix",
+    "*.scala",
+    "*.lean",
+  },
   callback = function()
     vim.cmd("FormatWrite")
   end,
@@ -1139,6 +1152,22 @@ require("lazy").setup({
             function()
               return {
                 exe = "scalafmt",
+              }
+            end,
+          },
+          lean = {
+            function()
+              local file_path = util.get_current_buffer_file_path()
+              local args = { "--output", "text", "source", "format-source", "--source", "file:///dev/stdin" }
+              local project_dir = vim.fs.root(file_path, { "lakefile.toml", "lakefile.lean" })
+              if project_dir then
+                vim.list_extend(args, { "--project-dir", util.escape_path(project_dir) })
+              end
+              return {
+                exe = "leanwisp",
+                args = args,
+                stdin = true,
+                cwd = vim.fn.fnamemodify(file_path, ":h"),
               }
             end,
           },

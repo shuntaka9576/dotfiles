@@ -1,6 +1,7 @@
 {
   pkgs,
   system,
+  leanwisp-pkg,
   ...
 }:
 let
@@ -73,6 +74,7 @@ in
       herdr
       cloudinaryCli
       elan
+      leanwisp-pkg
     ]
     ++ lib.optionals (system == "aarch64-darwin") [ reattach-to-user-namespace ];
 
