@@ -62,11 +62,12 @@ in
         lazygit
       '';
       d = ''
-        print -n "agent [c]laude / code[x] / [o]pencode (default: c): ";
+        print -n "agent [c]laude / code[x] / [o]pencode / [a]gy (default: c): ";
         read _agent_choice;
         case "$_agent_choice" in
           x|codex) AGENT_CMD="co" ;;
           o|opencode) AGENT_CMD="o" ;;
+          a|agy) AGENT_CMD="agy" ;;
           *) AGENT_CMD="c" ;;
         esac
 
