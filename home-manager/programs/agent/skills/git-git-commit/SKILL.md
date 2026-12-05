@@ -1,30 +1,20 @@
 ---
 name: git-git-commit
-description: Git Commit
+description: コミットを依頼されたときに、作業ツリーの変更を目的別にステージし、機密情報の混入を確認してローカルコミットを作成する。
 ---
 
 # Git Commit
 
-## Step 1: Check Branch
-1. Get the current branch: `git branch --show-current`
-2. Ask the user using AskUserQuestionTool: "Do you want to create a new branch?" (default: No)
+## コミットの組み立て
 
-## Step 2: Sync with Remote (automatic)
-1. Run `git fetch` to fetch remote
-2. If there are differences from remote HEAD, run `git pull` automatically
+- 現在のブランチを使う。新規ブランチは依頼があったときに作成する。upstream があれば fetch し、安全に fast-forward できる場合だけ取り込む。同期のために作業中の変更を退避したり、履歴を書き換えたりしない。
+- `git status --short --untracked-files=all`、`git diff --cached`、`git diff` を確認し、対象の新規ファイルも読む。ステージが空でも作業を進める。「ステージ済みだけ」など、ユーザーが指定した範囲を優先する。
+- 差分を、個別に説明して取り消せる目的ごとにまとめる。同じ機能の実装・設定・テストは一緒に扱う。例えば `d` にエージェントを追加する変更と、複数のエディタに Lean のサポートを追加する変更は別々にコミットする。
+- 各グループを明示的なパスで `git add -- <paths>` する。部分ステージ済みのファイルや複数の目的が混ざったファイルはハンク単位で選ぶ。対象外のステージ済み変更がある場合は一時インデックスなどで隔離し、元のステージ状態と作業ツリーを保つ。通常の分割やステージングはエージェントが判断する。
 
-## Step 3: Create Branch (if requested)
-1. Analyze staged changes with `git diff --cached`
-2. Conventional Commits format: `<type>/<short-description>`
-3. Run `git checkout -b <branch-name>`
+## コミット直前の確認
 
-## Commit Workflow
-1. Analyze staged changes with `git diff --cached`
-2. If there are no staged changes, notify and exit
-3. Check commit style with `git log`
-4. Please write a comprehensive commit message based on git diff. Use Conventional Commits format without scope (`type: description`). Do NOT include parentheses for scope (e.g. write `fix: ...` not `fix(api): ...`)
-5. Run `git commit -m "message"`
-
-## Constraints
-- Never run `git add`
-- Only work with staged changes
+1. 実際にコミットするインデックスで `git diff --cached --name-status` と差分全体を確認する。新規ファイル、ドットファイル、バイナリも対象に含め、認証情報、秘密鍵、実データ入りのローカル設定などが紛れていないか確認する。設定例のプレースホルダーや環境変数参照は文脈で判断する。
+2. リポジトリ指定のシークレットスキャナーを使う。指定がなく Gitleaks が使える場合は `gitleaks git --pre-commit --staged --redact` を実行する。スキャナーがなければ追加行と新規ファイルを手動で確認する。検出や実行エラーを成功扱いせず、確認できないファイルやハンクは保留する。報告にはパスと理由だけを書き、秘密値は出さない。独立して安全にコミットできる変更は先に進める。
+3. `git diff --cached --check` と変更に応じた検証を行う。差分が変わったら再確認する。`git log -5 --oneline` を参考に、スコープなしの Conventional Commits 形式（例 `feat: add Lean editor support`）でコミットする。通常の Git フックを通す。
+4. 各コミットの内容と最後の `git status --short` を確認する。作成したコミットの短いハッシュ、目的、セキュリティ確認の結果、残った変更があればその理由を報告する。
