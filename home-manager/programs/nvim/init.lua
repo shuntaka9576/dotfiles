@@ -64,6 +64,7 @@ local extension_list = {
   "nix",
   "mts",
   "mjs",
+  "lean",
 }
 vim.api.nvim_command("augroup MyTabStop")
 vim.api.nvim_command("autocmd!")
@@ -1342,6 +1343,17 @@ require("lazy").setup({
         let g:zig_fmt_autosave = 1
       ]])
     end,
+  },
+  {
+    "Julian/lean.nvim",
+    event = { "BufReadPre *.lean", "BufNewFile *.lean" },
+    dependencies = {
+      "nvim-telescope/telescope.nvim",
+    },
+    ---@type lean.Config
+    opts = {
+      mappings = true,
+    },
   },
   -- {
   --   "neovim/nvim-lspconfig",

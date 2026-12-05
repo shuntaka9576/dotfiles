@@ -25,6 +25,8 @@
     "bradlc.vscode-tailwindcss",
     // json schema
     "remcohaszing.schemastore",
-    "ms-vscode-remote.remote-ssh"
+    "ms-vscode-remote.remote-ssh",
+    // lean
+    "leanprover.lean4"
   ]
 }
