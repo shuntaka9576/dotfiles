@@ -1350,10 +1350,12 @@ require("lazy").setup({
     dependencies = {
       "nvim-telescope/telescope.nvim",
     },
-    ---@type lean.Config
-    opts = {
-      mappings = true,
-    },
+    init = function()
+      ---@type lean.Config
+      vim.g.lean_config = {
+        mappings = true,
+      }
+    end,
   },
   -- {
   --   "neovim/nvim-lspconfig",
