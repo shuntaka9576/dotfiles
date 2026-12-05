@@ -100,6 +100,12 @@ Authenticate if needed:
 /reload-plugins
 ```
 
+8. **Lean 4 Toolchain Setup** (optional)
+
+```bash
+elan default stable
+```
+
 ### Manual Application Installation
 
 - Happy Hacking Keyboard.app

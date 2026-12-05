@@ -72,6 +72,7 @@ in
       zizmor
       herdr
       cloudinaryCli
+      elan
     ]
     ++ lib.optionals (system == "aarch64-darwin") [ reattach-to-user-namespace ];
 
