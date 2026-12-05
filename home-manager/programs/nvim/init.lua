@@ -1460,6 +1460,21 @@ require("lazy").setup({
     end,
   },
   {
+    "windwp/nvim-autopairs",
+    event = "InsertEnter",
+    config = function()
+      local npairs = require("nvim-autopairs")
+      local cond = require("nvim-autopairs.conds")
+      npairs.setup({
+        disable_filetype = { "TelescopePrompt", "vim" },
+      })
+      -- Lean uses `'` for prime identifiers (e.g. x', h'), so skip auto-closing it
+      for _, rule in ipairs(npairs.get_rules("'")) do
+        rule:with_pair(cond.not_filetypes({ "lean" }))
+      end
+    end,
+  },
+  {
     "hrsh7th/nvim-cmp",
     event = "InsertEnter",
     dependencies = {
@@ -1468,12 +1483,24 @@ require("lazy").setup({
       { "hrsh7th/cmp-path" },
       { "hrsh7th/cmp-vsnip" },
       { "hrsh7th/vim-vsnip" },
+      { "windwp/nvim-autopairs" },
       -- { "zbirenbaum/copilot-cmp" },
       -- { "zbirenbaum/copilot.lua" },
       { "onsails/lspkind.nvim" },
     },
     opts = function()
       local cmp = require("cmp")
+      local cmp_autopairs = require("nvim-autopairs.completion.cmp")
+      cmp.event:on(
+        "confirm_done",
+        cmp_autopairs.on_confirm_done({
+          filetypes = {
+            lean = false,
+            haskell = false,
+            nix = false,
+          },
+        })
+      )
 
       -- require("copilot_cmp").setup()
       -- please setup :Copilot auth
