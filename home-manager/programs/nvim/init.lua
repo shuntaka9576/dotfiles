@@ -378,8 +378,8 @@ vim.lsp.enable("hls")
 -- })
 -- vim.lsp.enable("pyre")
 vim.diagnostic.config({
-  virtual_lines = true,
-  virtual_text = true,
+  virtual_lines = false,
+  virtual_text = false,
   signs = true,
   underline = true,
   update_in_insert = false,
@@ -389,6 +389,10 @@ vim.diagnostic.config({
     border = "rounded",
   },
 })
+
+vim.keymap.set("n", "<leader>cd", function()
+  vim.diagnostic.open_float({ scope = "line" })
+end, { desc = "Line diagnostics" })
 
 vim.lsp.config("pyright", {
   cmd = { "pyright-langserver", "--stdio" },
@@ -497,8 +501,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
     local set = vim.keymap.set
 
-    set("n", "<C-p>", "<cmd>lua vim.diagnostic.goto_prev()<CR>")
-    set("n", "<C-n>", "<cmd>lua vim.diagnostic.goto_next()<CR>")
+    set("n", "<C-p>", function()
+      vim.diagnostic.jump({ count = -1, float = true })
+    end)
+    set("n", "<C-n>", function()
+      vim.diagnostic.jump({ count = 1, float = true })
+    end)
 
     local client = assert(vim.lsp.get_client_by_id(ev.data.client_id))
     local keyopts = { remap = true, silent = true }
@@ -571,10 +579,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
       })
     end
   end,
-})
-
-vim.diagnostic.config({
-  virtual_lines = true,
 })
 
 vim.api.nvim_create_autocmd("LspAttach", {
