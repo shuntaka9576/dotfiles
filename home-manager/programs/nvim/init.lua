@@ -1451,6 +1451,15 @@ require("lazy").setup({
   -- },
   { "lambdalisue/vim-gin" },
   {
+    "hrsh7th/cmp-nvim-lsp",
+    lazy = false,
+    config = function()
+      vim.lsp.config("*", {
+        capabilities = require("cmp_nvim_lsp").default_capabilities(),
+      })
+    end,
+  },
+  {
     "hrsh7th/nvim-cmp",
     event = "InsertEnter",
     dependencies = {
@@ -1506,10 +1515,6 @@ require("lazy").setup({
           }),
         },
       }
-
-      vim.lsp.config("*", {
-        capabilities = require("cmp_nvim_lsp").default_capabilities(),
-      })
 
       return conf
     end,
