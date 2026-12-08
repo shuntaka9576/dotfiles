@@ -217,6 +217,24 @@ To reduce exposure to newly published compromised packages, a **3-day minimum re
 - Workflow dependencies in `.github/workflows/` are locked via GitHub Actions workflow lockfiles (`.github/workflows/actions.lock`), recording exact commit SHAs, `owner_id`, `repo_id`, and transitive dependencies while keeping readable version tags in workflow files.
 - Regenerate or verify the lockfile with `gh actions-lock` (`github/gh-actions-lock`) / `gh actions-lock --verify-local`.
 
+### HHKB Studio & Aqua Voice
+
+HHKB's `Fn` (`Fn1`) key is handled internally by the keyboard firmware for layer switching and system shortcuts (`Fn + Ctrl + 1`–`4` for Bluetooth switching, `Fn + C` for profile switching) and does not emit a macOS `Fn` (Globe) key event, so it cannot trigger Aqua Voice directly.
+
+To preserve Bluetooth switching, tmux bindings (`Left Alt` + `h/j/k/l` and thumb `Fn` + `H/J/K/L`), left-hand copy/paste, and Aqua Voice without conflicts, `hardware/hhkb-studio/custom.hks` (`Profile1` for macOS, `Profile3` for Windows) uses the following layout:
+
+| Key Position | Assignment (`Profile1` / `Profile3`) | Purpose |
+| --- | --- | --- |
+| Left of `A` | `Left Ctrl` | Primary `Ctrl` |
+| Right of Right `Shift` | `Fn1` | Dedicated to HHKB system shortcuts (Bluetooth switching `Fn + Ctrl + 1`–`4`, USB `Fn + Ctrl + 0`, profile switching `Fn + C`) |
+| Bottom-left | `Left Alt` | tmux navigation (`M-h/j/k/l`, etc.) |
+| Left of `Space` | `Fn3` | Thumb-accessible layer: `H/J/K/L` arrow movement and `Z/X/C/V` shortcuts (`Cmd+Z/X/C/V` on `Profile1`, `Ctrl+Z/X/C/V` on `Profile3`). Using `Fn3` avoids accidentally triggering `Fn1 + C` profile-switch mode |
+| Right of `Space` | `Right Cmd` (`Profile1`) / `Right Ctrl` (`Profile3`) | General `Cmd` shortcuts (`⌘+Tab`, `⌘+Click`, etc.) |
+| Bottom-right (default Right `Alt` position) | `Right Option` | Dedicated Aqua Voice activation key (no conflict with `Left Ctrl`, `Right Cmd`, or the built-in MacBook keyboard) |
+
+- **HHKB Studio Keymap Tool:** Connect via USB and write `hardware/hhkb-studio/custom.hks` to the keyboard (see [`hardware/README.md`](hardware/README.md) for the HHKB Studio cheat sheet).
+- **Aqua Voice:** Open **Settings → Keybindings** and assign **Right `Option`** as the activation shortcut. Using a standard HID key instead of OS-level `hidutil`/Karabiner remapping keeps Aqua Voice working consistently across Bluetooth-switched Macs.
+
 ## Troubleshooting
 
 ### Renovate Debugging

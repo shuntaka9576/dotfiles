@@ -3,7 +3,7 @@
 
 ; HHKB Studio の Profile3 (hardware/hhkb-studio/custom.hks) と組み合わせて、Mac で Profile1 を使うときの操作感を再現する。
 ; 使い方はリポジトリ直下の README.md の「Installation (Windows)」を参照。
-; 前提: 右◇ = 右Ctrl (Mac の Command 役)、A の左と右端 = 左Ctrl (Mac の Control 役)。
+; 前提: 右◇ = 右Ctrl (Mac の Command 役)、A の左 = 左Ctrl (Mac の Control 役)。
 ; 左Ctrl と右Ctrl を区別しているので、ターミナルなどの Ctrl+キーには影響しない。
 
 ; --- Command + 矢印 (Fn+右◇+HJKL) ---

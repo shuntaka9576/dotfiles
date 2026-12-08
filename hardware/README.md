@@ -82,9 +82,11 @@ Windows 側で動かす設定 (AutoHotkey) は [`windows/`](../windows/) にあ�
 - 微調整で最小か最大に達すると、LED が白く2回点滅する。
 - ジェスチャーパッド感度の初期値は「中」。
 
-## このキーマップでの注意
+## このキーマップでの設計 (`Profile1` / `Profile3`)
 
-- Profile1 と Profile3 は、Fn レイヤーの `Z` `X` `C` `V` を普通の文字キーに割り当てている。`Fn` + `C` (プロファイル切り替え)、`Fn` + `X` (やめる)、`Fn` + `V` (確認)、`Fn` + `Z` + `Delete` (全削除) が効かないときは、この割り当てを外す。
+- **Space の左は `Fn3`**: `H/J/K/L` 移動や `Z` `X` `C` `V` のショートカット (`Profile1` は `Cmd+Z/X/C/V`、`Profile3` は `Ctrl+Z/X/C/V`) を `WithFn3` にまとめている。`Fn1` のシステム予約と分離しているため、Space の左 + `C` でプロファイル切り替えモードを誤爆しない。
+- **右 Shift の右隣は `Fn1`**: Bluetooth 切り替え (`Fn` + `Control` + `1`〜`4`) やプロファイル切り替え (`Fn` + `C`) などのシステム操作に使う。`WithFn1` の `Z` `X` `C` `V` は未割り当てに戻している。
+- **最下段一番右は `Right Option`**: Mac での Aqua Voice 起動キー専用 (`Left Ctrl` や `Right Cmd`、MacBook 内蔵キーボードと競合しない)。
 
 ## Windows で使うとき
 
