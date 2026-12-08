@@ -110,6 +110,69 @@ elan default stable
 
 - Happy Hacking Keyboard.app
 
+### Installation (Windows)
+
+Windows uses the HHKB Studio Windows profile (Profile3 in `hardware/hhkb-studio/custom.hks`) together with an AutoHotkey v2 script, `windows/autohotkey/mac-keybindings.ahk`, that reproduces Mac shortcuts. See [`hardware/README.md`](hardware/README.md) for the keyboard side.
+
+Run the following in PowerShell.
+
+```powershell
+# Install Git and AutoHotkey v2
+winget install --id Git.Git -e
+winget install --id AutoHotkey.AutoHotkey -e
+
+# Reload PATH so the new git works in this session
+$env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
+
+# Clone this repository (public, so no SSH key is needed)
+$dotfiles = "$HOME\dotfiles"
+git clone https://github.com/shuntaka9576/dotfiles.git $dotfiles
+
+# Run the script at sign-in via a shortcut in the Startup folder
+$script = "$dotfiles\windows\autohotkey\mac-keybindings.ahk"
+$lnk = Join-Path ([Environment]::GetFolderPath('Startup')) 'mac-keybindings.lnk'
+$shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
+$shortcut.TargetPath = $script
+$shortcut.Save()
+
+# Start it now
+Invoke-Item $script
+```
+
+After that, complete the following steps.
+
+1. **Keyboard layout.** Set the hardware keyboard layout to English (101/102 keys) under Settings > Time & language > Language & region > Japanese > Language options.
+2. **HHKB profile.** Press `Fn` + `C`, then `3` to switch to Profile3.
+
+AutoHotkey Dash opens after the install. It is only a menu for writing scripts, so close it. The running script shows a green "H" icon in the system tray, whose menu has Reload Script, Suspend Hotkeys, and Exit.
+
+#### Key bindings
+
+In Profile3 the right ◇ key (the Command position) sends right Ctrl. The script remaps only right Ctrl combinations, so left Ctrl shortcuts such as those in a terminal are untouched.
+
+| Mac shortcut | Windows action |
+| --- | --- |
+| Command + ←/→ | Home / End |
+| Command + ↑/↓ | Ctrl+Home / Ctrl+End |
+| Command + Delete | Delete to line start |
+| Option + Delete | Ctrl+Backspace (delete word) |
+| Command + Tab | Switch apps |
+| Command + Q | Alt+F4 |
+| Command + Space | Windows Search |
+| Command + Shift + 4 | Region screenshot |
+| Control + Space | Toggle IME |
+
+#### Update and uninstall
+
+```powershell
+# Pull the latest script and restart it (#SingleInstance Force replaces the running one)
+git -C "$HOME\dotfiles" pull
+Invoke-Item "$HOME\dotfiles\windows\autohotkey\mac-keybindings.ahk"
+
+# Stop running the script at sign-in
+Remove-Item (Join-Path ([Environment]::GetFolderPath('Startup')) 'mac-keybindings.lnk')
+```
+
 </details>
 
 ## Usage
