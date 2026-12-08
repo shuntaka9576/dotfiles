@@ -22,9 +22,9 @@ Windows 側で動かす設定 (AutoHotkey) は [`windows/`](../windows/) にあ�
 
 | 番号 | 用途 |
 |---|---|
-| 1 | Mac 用 (Windows 用の出荷設定をベースにカスタム) |
+| 1 | Mac と Windows で共通 (Windows 用の出荷設定をベースにカスタム。Windows では Scancode Map と [`mac-keybindings.ahk`](../windows/autohotkey/mac-keybindings.ahk) を併用) |
 | 2 | macOS 用の出荷設定のまま |
-| 3 | Windows 用 (Profile1 と同じ操作感。[`mac-keybindings.ahk`](../windows/autohotkey/mac-keybindings.ahk) と併用) |
+| 3 | Windows 用の出荷設定のまま |
 | 4 | Windows 用の出荷設定のまま |
 
 | 操作 | キー |
@@ -82,18 +82,28 @@ Windows 側で動かす設定 (AutoHotkey) は [`windows/`](../windows/) にあ�
 - 微調整で最小か最大に達すると、LED が白く2回点滅する。
 - ジェスチャーパッド感度の初期値は「中」。
 
-## このキーマップでの設計 (`Profile1` / `Profile3`)
+## このキーマップでの設計 (`Profile1`)
 
-- **Space の左は `Fn3`**: `H/J/K/L` 移動や `Z` `X` `C` `V` のショートカット (`Profile1` は `Cmd+Z/X/C/V`、`Profile3` は `Ctrl+Z/X/C/V`) を `WithFn3` にまとめている。`Fn1` のシステム予約と分離しているため、Space の左 + `C` でプロファイル切り替えモードを誤爆しない。
+- **Space の左は `Fn3`**: `H/J/K/L` 移動や `Z` `X` `C` `V` のショートカット (`Cmd+Z/X/C/V`) を `WithFn3` にまとめている。`Fn1` のシステム予約と分離しているため、Space の左 + `C` でプロファイル切り替えモードを誤爆しない。
 - **右 Shift の右隣は `Fn1`**: Bluetooth 切り替え (`Fn` + `Control` + `1`〜`4`) やプロファイル切り替え (`Fn` + `C`) などのシステム操作に使う。`WithFn1` の `Z` `X` `C` `V` は未割り当てに戻している。
 - **最下段一番右は `Right Option`**: Mac での Aqua Voice 起動キー専用 (`Left Ctrl` や `Right Cmd`、MacBook 内蔵キーボードと競合しない)。
 
 ## Windows で使うとき
 
 1. キーマップ変更ツールで `hhkb-studio/custom.hks` を書き込む。キーマップはキーボード本体に保存されるので、Mac から書き込んでおけば Windows にツールを入れる必要はない。
-2. キーボードで `Fn` + `C` → `3` を押して Profile3 にする。
+2. Windows でも Profile1 をそのまま使う。Mac と同じプロファイルなので、接続先を切り替えてもプロファイルを切り替える必要はない。
 3. Windows の「言語のオプション」で、ハードウェアキーボードを「英語キーボード (101/102 キー)」にする。
-4. AutoHotkey で `mac-keybindings.ahk` を常駐させる。手順はリポジトリ直下の [README の Installation (Windows)](../README.md#installation-windows) を参照。
+4. Scancode Map で右 Win を右 Ctrl に置き換え、AutoHotkey で `mac-keybindings.ahk` を常駐させる。手順はリポジトリ直下の [README の Installation (Windows)](../README.md#installation-windows) を参照。
+
+Profile1 のキーは Windows に次のように届き、Windows 側で Mac と同じ動きに変換する。
+
+| キー | Windows に届くキー | 変換 |
+|---|---|---|
+| 右◇ (`Right Cmd`) | 右 Win | Scancode Map で右 Ctrl にする。OS レベルの置き換えなので、Cmd+L などで画面ロック (Win+L) にならない |
+| `Fn3` + `Z/X/C/V` | 左 Win + `Z/X/C/V` | AHK で `Ctrl+Z/X/C/V` にする |
+| `Fn3` + 最下段左 + `H/L` | Alt + ←/→ | AHK で `Ctrl+←/→` (単語移動) にする |
+
+Fn + `Right Option` は Mac に合わせて `Right Option` のままなので、Windows ではキーボードから Win キーを押せない。Windows 検索は Cmd+Space で開ける。
 
 ## 参考
 

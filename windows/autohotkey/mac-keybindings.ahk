@@ -1,9 +1,9 @@
 #Requires AutoHotkey v2.0
 #SingleInstance Force
 
-; HHKB Studio の Profile3 (hardware/hhkb-studio/custom.hks) と組み合わせて、Mac で Profile1 を使うときの操作感を再現する。
+; HHKB Studio の Profile1 (hardware/hhkb-studio/custom.hks) を Windows でもそのまま使い、Mac と同じ操作感にする。
 ; 使い方はリポジトリ直下の README.md の「Installation (Windows)」を参照。
-; 前提: 右◇ = 右Ctrl (Mac の Command 役)、A の左 = 左Ctrl (Mac の Control 役)。
+; 前提: 右◇ (Profile1 では右Win) を Scancode Map で右Ctrl に置き換えている (Mac の Command 役)。A の左 = 左Ctrl (Mac の Control 役)。
 ; 左Ctrl と右Ctrl を区別しているので、ターミナルなどの Ctrl+キーには影響しない。
 
 ; --- Command + 矢印 (Fn+右◇+HJKL) ---
@@ -15,6 +15,21 @@
 >^+Right::Send "+{End}"
 >^+Up::Send "^+{Home}"
 >^+Down::Send "^+{End}"
+
+; --- Option + 矢印 (Fn3+最下段左+H/L) ---
+; 代わりに Alt+←/→ (ブラウザの戻る/進む) は使えなくなる。Mac でも Option+←/→ は単語移動なので操作感は同じ。
+!Left::Send "^{Left}"
+!Right::Send "^{Right}"
+!+Left::Send "^+{Left}"
+!+Right::Send "^+{Right}"
+
+; --- Command + Z/X/C/V (Fn3+Z/X/C/V) ---
+; Profile1 の Fn3 レイヤーは左Win (Mac の Command) 付きで送るので、Ctrl に置き換える。
+; 左Win は Scancode Map で置き換えない (ノート PC の内蔵キーボードの Win キーまで変わってしまうため)。
+<#z::Send "^z"
+<#x::Send "^x"
+<#c::Send "^c"
+<#v::Send "^v"
 
 ; --- 削除 ---
 >^Backspace::Send "+{Home}{Backspace}"  ; Command+Delete で行頭まで削除
