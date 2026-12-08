@@ -2,7 +2,7 @@
 #SingleInstance Force
 
 ; HHKB Studio の Profile3 (hardware/hhkb-studio/custom.hks) と組み合わせて、Mac で Profile1 を使うときの操作感を再現する。
-; 使い方は windows/README.md を参照。
+; 使い方は windows/README.md を参照。編集したら make windows-readme で README のインストールコマンドを更新する。
 ; 前提: 右◇ = 右Ctrl (Mac の Command 役)、A の左と右端 = 左Ctrl (Mac の Control 役)。
 ; 左Ctrl と右Ctrl を区別しているので、ターミナルなどの Ctrl+キーには影響しない。
 
