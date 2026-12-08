@@ -1,4 +1,4 @@
-all: windows-readme fmt switch mcp
+all: fmt switch mcp
 
 init: switch
 
@@ -29,9 +29,6 @@ gc-dry:
 
 fmt:
 	nix fmt
-
-windows-readme:
-	@bash windows/autohotkey/gen-readme.sh
 
 STAMPS_DIR := .stamps
 MISE_TOML := home-manager/programs/mise/mise.toml
@@ -84,4 +81,4 @@ clean-stamps:
 
 clean: clean-mcp clean-stamps tools-prune gc
 
-.PHONY: all init update switch mcp clean-mcp gc gc-dry fmt windows-readme tools tools-install tools-upgrade tools-prune tools-default-packages tools-claude clean-stamps clean
+.PHONY: all init update switch mcp clean-mcp gc gc-dry fmt tools tools-install tools-upgrade tools-prune tools-default-packages tools-claude clean-stamps clean

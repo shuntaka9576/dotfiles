@@ -12,7 +12,7 @@ hardware/
     └── custom.hks    カスタム設定
 ```
 
-Windows 側で動かす設定 (AutoHotkey など) は [`windows/`](../windows/) にある。
+Windows 側で動かす設定 (AutoHotkey) は [`windows/`](../windows/) にあり、セットアップ手順はリポジトリ直下の [README](../README.md#installation-windows) にある。
 
 # HHKB Studio チートシート
 
@@ -91,7 +91,7 @@ Windows 側で動かす設定 (AutoHotkey など) は [`windows/`](../windows/) 
 1. キーマップ変更ツールで `hhkb-studio/custom.hks` を書き込む。キーマップはキーボード本体に保存されるので、Mac から書き込んでおけば Windows にツールを入れる必要はない。
 2. キーボードで `Fn` + `C` → `3` を押して Profile3 にする。
 3. Windows の「言語のオプション」で、ハードウェアキーボードを「英語キーボード (101/102 キー)」にする。
-4. AutoHotkey で `mac-keybindings.ahk` を常駐させる。手順は [`windows/README.md`](../windows/README.md) を参照。
+4. AutoHotkey で `mac-keybindings.ahk` を常駐させる。手順はリポジトリ直下の [README の Installation (Windows)](../README.md#installation-windows) を参照。
 
 ## 参考
 
