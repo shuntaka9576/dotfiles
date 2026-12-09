@@ -112,59 +112,70 @@ elan default stable
 
 ### Installation (Windows)
 
-Windows uses the same HHKB Studio profile as macOS (Profile1 in `hardware/hhkb-studio/custom.hks`), so switching the Bluetooth connection between the two needs no profile switch. A Scancode Map registry entry and an AutoHotkey v2 script, `windows/autohotkey/mac-keybindings.ahk`, turn the Mac keys into their Windows equivalents. See [`hardware/README.md`](hardware/README.md) for the keyboard side.
+Windows uses the same HHKB Studio profile as macOS (Profile1 in `hardware/hhkb-studio/custom.hks`), so switching the Bluetooth connection between the two needs no profile switch. A Scancode Map registry entry and an AutoHotkey v2 script, `windows/autohotkey/mac-keybindings.ahk`, turn the Mac keys into their Windows equivalents.
 
-Run the following in PowerShell.
+1. **Write the keymap (on the Mac).** Connect the HHKB Studio via USB and write `hardware/hhkb-studio/custom.hks` with Happy Hacking Keyboard.app. The keymap is stored in the keyboard, so Windows needs no keymap tool. Use Profile1 on both machines. Check it with `Fn` + `V` and switch with `Fn` + `C`, then `1` (see [Profiles](#profiles)).
 
-```powershell
-# Install Git and AutoHotkey v2
-winget install --id Git.Git -e
-winget install --id AutoHotkey.AutoHotkey -e
+2. **Install Git and AutoHotkey v2, clone this repository, and start the script.** Run the following in PowerShell.
 
-# Reload PATH so the new git works in this session
-$env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
+   ```powershell
+   # Install Git and AutoHotkey v2
+   winget install --id Git.Git -e
+   winget install --id AutoHotkey.AutoHotkey -e
 
-# Clone this repository (public, so no SSH key is needed)
-$dotfiles = "$HOME\dotfiles"
-git clone https://github.com/shuntaka9576/dotfiles.git $dotfiles
+   # Reload PATH so the new git works in this session
+   $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
 
-# Run the script at sign-in via a shortcut in the Startup folder
-$script = "$dotfiles\windows\autohotkey\mac-keybindings.ahk"
-$lnk = Join-Path ([Environment]::GetFolderPath('Startup')) 'mac-keybindings.lnk'
-$shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
-$shortcut.TargetPath = $script
-$shortcut.Save()
+   # Clone this repository (public, so no SSH key is needed)
+   $dotfiles = "$HOME\dotfiles"
+   git clone https://github.com/shuntaka9576/dotfiles.git $dotfiles
 
-# Start it now
-Invoke-Item $script
-```
+   # Run the script at sign-in via a shortcut in the Startup folder
+   $script = "$dotfiles\windows\autohotkey\mac-keybindings.ahk"
+   $lnk = Join-Path ([Environment]::GetFolderPath('Startup')) 'mac-keybindings.lnk'
+   $shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
+   $shortcut.TargetPath = $script
+   $shortcut.Save()
 
-Then run the following in PowerShell as administrator, and restart Windows. It replaces any existing Scancode Map.
+   # Start it now
+   Invoke-Item $script
+   ```
 
-```powershell
-# Make the right Win key (the right ◇ key, Right Cmd in Profile1) send right Ctrl for every keyboard
-# Layout: 8-byte header, entry count including the terminator, then (new, old) scancode pairs
-$map = [byte[]](0,0,0,0, 0,0,0,0, 2,0,0,0, 0x1D,0xE0,0x5C,0xE0, 0,0,0,0)
-New-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Keyboard Layout' -Name 'Scancode Map' -PropertyType Binary -Value $map -Force
-```
+   AutoHotkey Dash opens after the install. It is only a menu for writing scripts, so close it. The running script shows a green "H" icon in the system tray, whose menu has Reload Script, Suspend Hotkeys, and Exit.
 
-After that, complete the following steps.
+3. **Remap the right Win key to right Ctrl.** Run the following in PowerShell as administrator, then restart Windows. It replaces any existing Scancode Map.
 
-1. **Keyboard layout.** Set the hardware keyboard layout to English (101/102 keys) under Settings > Time & language > Language & region > Japanese > Language options.
-2. **HHKB profile.** Use Profile1, the same one as on macOS. Check it with `Fn` + `V` and switch with `Fn` + `C`, then `1` if needed.
+   ```powershell
+   # Make the right Win key (the right ◇ key, Right Cmd in Profile1) send right Ctrl for every keyboard
+   # Layout: 8-byte header, entry count including the terminator, then (new, old) scancode pairs
+   $map = [byte[]](0,0,0,0, 0,0,0,0, 2,0,0,0, 0x1D,0xE0,0x5C,0xE0, 0,0,0,0)
+   New-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Keyboard Layout' -Name 'Scancode Map' -PropertyType Binary -Value $map -Force
+   ```
 
-AutoHotkey Dash opens after the install. It is only a menu for writing scripts, so close it. The running script shows a green "H" icon in the system tray, whose menu has Reload Script, Suspend Hotkeys, and Exit.
+4. **Keyboard layout.** Set the hardware keyboard layout to English (101/102 keys) under Settings > Time & language > Language & region > Japanese > Language options.
+
+5. **Check.** Right ◇ + `C` / `V` and `Fn3` + `C` / `V` copy and paste, and right ◇ + `L` in a browser moves to the address bar instead of locking the screen.
 
 #### Key bindings
 
-In Profile1 the right ◇ key (the Command position) sends right Win, and the Scancode Map turns it into right Ctrl at the OS level, so Command + C/V/Z and the like act as Ctrl + C/V/Z without the script, and Command + L never locks the screen. The script remaps only right Ctrl combinations, so left Ctrl shortcuts such as those in a terminal are untouched.
+Profile1 sends Mac keys, and Windows converts them as follows.
+
+| Key | Arrives on Windows as | Converted by |
+| --- | --- | --- |
+| Right ◇ (`Right Cmd`) | Right Win | The Scancode Map, into right Ctrl. This happens at the OS level, so Command + C/V/Z and the like act as Ctrl + C/V/Z without the script, and Command + L never locks the screen (Win + L) |
+| `Fn3` + `Z/X/C/V` | Left Win + `Z/X/C/V` | The script, into Ctrl + Z/X/C/V |
+| `Fn3` + bottom-left + `H/L` | Alt + ←/→ | The script, into Ctrl + ←/→ (move by word). Alt + ←/→ (browser back/forward) is no longer available |
+
+The script remaps only right Ctrl combinations for the Command key, so left Ctrl shortcuts such as those in a terminal are untouched. Fn + `Right Option` stays `Right Option` to match macOS, so the keyboard has no Win key on Windows. Use Command + Space for Windows Search.
+
+If `Fn3` + `C` opens Copilot (Win + C), the script is not running or is out of date (pull and choose Reload Script from the tray icon), or the focused window runs as administrator, which a script started without administrator rights cannot remap.
+
+The script also maps these Mac shortcuts.
 
 | Mac shortcut | Windows action |
 | --- | --- |
 | Command + ←/→ | Home / End |
 | Command + ↑/↓ | Ctrl+Home / Ctrl+End |
-| Command + Z/X/C/V on the thumb `Fn3` layer (sent as left Win + Z/X/C/V) | Ctrl+Z/X/C/V |
-| Option + ←/→ | Ctrl+←/→ (move by word), replacing Alt+←/→ (browser back/forward) |
 | Command + Delete | Delete to line start |
 | Option + Delete | Ctrl+Backspace (delete word) |
 | Command + Tab | Switch apps |
@@ -240,14 +251,103 @@ To preserve Bluetooth switching, tmux bindings (`Left Alt` + `h/j/k/l` and thumb
 | Key Position | Assignment (`Profile1`) | Purpose |
 | --- | --- | --- |
 | Left of `A` | `Left Ctrl` | Primary `Ctrl` |
-| Right of Right `Shift` | `Fn1` | Dedicated to HHKB system shortcuts (Bluetooth switching `Fn + Ctrl + 1`–`4`, USB `Fn + Ctrl + 0`, profile switching `Fn + C`) |
+| Right of Right `Shift` | `Fn1` | Dedicated to HHKB system shortcuts (Bluetooth switching `Fn + Ctrl + 1`–`4`, USB `Fn + Ctrl + 0`, profile switching `Fn + C`). `Z/X/C/V` on this layer are left unassigned |
 | Bottom-left | `Left Alt` | tmux navigation (`M-h/j/k/l`, etc.) |
 | Left of `Space` | `Fn3` | Thumb-accessible layer: `H/J/K/L` arrow movement and `Z/X/C/V` shortcuts (`Cmd+Z/X/C/V`, turned into `Ctrl+Z/X/C/V` on Windows by the AutoHotkey script). Using `Fn3` avoids accidentally triggering `Fn1 + C` profile-switch mode |
 | Right of `Space` | `Right Cmd` | General `Cmd` shortcuts (`⌘+Tab`, `⌘+Click`, etc.). Windows turns it into `Right Ctrl` with a Scancode Map |
 | Bottom-right (default Right `Alt` position) | `Right Option` | Dedicated Aqua Voice activation key (no conflict with `Left Ctrl`, `Right Cmd`, or the built-in MacBook keyboard) |
 
-- **HHKB Studio Keymap Tool:** Connect via USB and write `hardware/hhkb-studio/custom.hks` to the keyboard (see [`hardware/README.md`](hardware/README.md) for the HHKB Studio cheat sheet).
+- **HHKB Studio Keymap Tool:** Connect via USB and write `hardware/hhkb-studio/custom.hks` to the keyboard (see the [HHKB Studio Cheat Sheet](#hhkb-studio-cheat-sheet)).
 - **Aqua Voice:** Open **Settings → Keybindings** and assign **Right `Option`** as the activation shortcut. Using a standard HID key instead of OS-level `hidutil`/Karabiner remapping keeps Aqua Voice working consistently across Bluetooth-switched Macs.
+
+## HHKB Studio Cheat Sheet
+
+`hardware/` holds backups of the settings written to the keyboards. Load a `.hks` file in Happy Hacking Keyboard.app (the keymap tool) and write it to the keyboard.
+
+```
+hardware/
+├── hhkb-studio/   HHKB Studio (PD-ID100Y)
+│   ├── factory.hks   Factory settings backup
+│   └── custom.hks    Custom settings
+└── hhkb-hybrid/   HHKB Professional HYBRID (PD-KB800YNS)
+    ├── factory.hks   Factory settings backup
+    └── custom.hks    Custom settings
+```
+
+Key names follow the US layout manual (`Control` is left of `A`, `Delete` is at the right end of the Tab row). `Fn` below is `Fn1`, the key right of right `Shift` in Profile1. `Fn3` (left of `Space`) does not trigger these system operations.
+
+### Profiles
+
+| No. | Use |
+| --- | --- |
+| 1 | macOS and Windows (customized from the Windows factory settings; Windows also needs the [Installation (Windows)](#installation-windows) steps) |
+| 2 | macOS factory settings |
+| 3 | Windows factory settings |
+| 4 | Windows factory settings |
+
+| Action | Keys |
+| --- | --- |
+| Switch | `Fn` + `C`, then `1`–`4` |
+| Show the current profile and connection | `Fn` + `V` |
+| Cancel switching | `Fn` + `X` |
+
+- After `Fn` + `C`, the LED at the current profile number blinks white. Pressing a number lights the target position white, and the LED turns off when the switch is done.
+- `Fn` + `V` lights the LEDs once each in this order: all four white, the current profile position white, then the connection position blue. All four light blue when connected via USB.
+- The keyboard applies the last used profile at power-on.
+
+### Bluetooth
+
+Up to four devices can be registered, one per number key `1`–`4`.
+
+| Action | Keys |
+| --- | --- |
+| Pair the first device | `Fn` + `Q` |
+| Pair another device | `Fn` + `Q`, then `Fn` + `Control` + `1`–`4` |
+| Switch to a registered device | `Fn` + `Control` + `1`–`4` |
+| Switch to USB | Plug in the USB cable, then `Fn` + `Control` + `0` |
+| Remove one registration | `Fn` + `Q`, then `Fn` + `Control` + `Delete` + `1`–`4` |
+| Remove all registrations | `Fn` + `Q`, then `Fn` + `Z` + `Delete` |
+| Leave pairing standby or pairing mode | `Fn` + `X` |
+
+#### Pairing
+
+1. Slide the power switch on the back outward to turn the keyboard on (green is visible).
+2. Press `Fn` + `Q` to enter pairing standby. The LEDs flow blue from side to side.
+3. For the first device, just wait. For another device, choose a slot with `Fn` + `Control` + a number key. Pairing mode starts when the LED at that position blinks blue quickly.
+4. On the device, select `HHKB-Studio<number>` in the Bluetooth settings and enter the displayed number.
+5. The LEDs turn off when the connection completes.
+
+- Choosing a registered number overwrites the old registration.
+- Plugging in a USB cable alone does not switch to USB.
+
+#### Power saving and battery
+
+- On battery, the keyboard enters power-saving mode after 30 minutes without input (10 minutes in pairing mode).
+- Press `Return` to wake it. When powered via USB or with DIP switch SW6 on, any key wakes it.
+- The leftmost LED blinking orange once every 30 seconds means the battery is low. Blinking twice every 15 seconds means the batteries need replacing.
+
+### Pointing stick and gesture pad
+
+Hold the middle mouse button (`Fn2`) and press the following keys.
+
+| Action | Keys |
+| --- | --- |
+| Cursor speed (4 levels) | Middle button + `1` (slow) to `4` (fast) |
+| Fine-tune cursor speed (28 steps) | Middle button + `B` (slower) / `G` (faster) |
+| Gesture pad sensitivity | Middle button + `6` (low) / `7` (medium) / `8` (high) / `9` (highest) |
+
+- The cursor speed starts at level 1. Choose a rough level first, then fine-tune with `B` / `G`.
+- The LEDs blink white twice when fine-tuning reaches the minimum or maximum.
+- The gesture pad sensitivity starts at medium.
+
+### References
+
+- [Key operations for pairing and switching modes](https://happyhackingkb.com/manual/studio/ug-us/jp/ug/topic/use_fnkeys_ope.html)
+- [Connecting via Bluetooth](https://happyhackingkb.com/manual/studio/ug-us/jp/ug/topic/connect_bluetooth.html)
+- [Switching the connected device](https://happyhackingkb.com/manual/studio/ug-us/jp/ug/topic/connect_device_switch.html)
+- [LED indicator states](https://happyhackingkb.com/manual/studio/ug-us/jp/ug/topic/led_status.html)
+- [Profiles](https://happyhackingkb.com/manual/studio/ug-us/jp/ug/topic/profile.html)
+- [Pointing stick speed](https://happyhackingkb.com/manual/studio/ug-us/jp/ug/topic/set_pointingstick_speed.html)
 
 ## Troubleshooting
 
