@@ -110,7 +110,9 @@ elan default stable
 
 - Happy Hacking Keyboard.app
 
-### Installation (Windows)
+</details>
+
+## Installation (Windows)
 
 Windows uses the same HHKB Studio profile as macOS (Profile1 in `hardware/hhkb-studio/custom.hks`), so switching the Bluetooth connection between the two needs no profile switch. A Scancode Map registry entry and an AutoHotkey v2 script, `windows/autohotkey/mac-keybindings.ahk`, turn the Mac keys into their Windows equivalents.
 
@@ -156,7 +158,7 @@ Windows uses the same HHKB Studio profile as macOS (Profile1 in `hardware/hhkb-s
 
 5. **Check.** Right ◇ + `C` / `V` and `Fn3` + `C` / `V` copy and paste, and right ◇ + `L` in a browser moves to the address bar instead of locking the screen.
 
-#### Key bindings
+### Key bindings
 
 Profile1 sends Mac keys, and Windows converts them as follows.
 
@@ -184,7 +186,7 @@ The script also maps these Mac shortcuts.
 | Command + Shift + 4 | Region screenshot |
 | Control + Space | Toggle IME |
 
-#### Update and uninstall
+### Update and uninstall
 
 ```powershell
 # Pull the latest script and restart it (#SingleInstance Force replaces the running one)
@@ -197,8 +199,6 @@ Remove-Item (Join-Path ([Environment]::GetFolderPath('Startup')) 'mac-keybinding
 # Restore the right Win key (as administrator, then restart Windows)
 Remove-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Keyboard Layout' -Name 'Scancode Map'
 ```
-
-</details>
 
 ## Usage
 
