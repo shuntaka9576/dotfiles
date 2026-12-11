@@ -112,7 +112,202 @@ elan default stable
 
 </details>
 
-## Installation (Windows)
+## Usage
+
+Daily update (MCP configuration and nix-darwin)
+
+```bash
+make
+```
+
+Update all dependencies and apply changes (flake.lock + nvfetcher + MCP + nix-darwin)
+
+```bash
+make update
+```
+
+Clean up old Nix generations and free up disk space
+
+```bash
+make gc
+```
+
+## Shortcuts
+
+A unified quick reference across HHKB Studio (`Profile1`, `Fn` = `Fn1` right of Right Shift, `Fn3` = left of Space), `tmux` (prefix `Ctrl+k`), WezTerm, Neovim (`<leader>` = `,`), Pi, and zsh. See [Installation (Windows)](#installation-windows) and [HHKB Studio Cheat Sheet](#hhkb-studio-cheat-sheet) for hardware and OS-specific details.
+
+| Area | Shortcut | Action |
+| --- | --- | --- |
+| HHKB Studio | `Fn3` + `H/J/K/L` | Arrow keys |
+| HHKB Studio | `Fn3` + `Z/X/C/V` | Undo / Cut / Copy / Paste (`Cmd` on macOS, `Ctrl` on Windows) |
+| HHKB Studio | `Right Option` | Activate Aqua Voice |
+| HHKB Studio | `Fn` + `C`, `1`–`4` | Switch profile (`Fn` + `V` check, `Fn` + `X` cancel) |
+| HHKB Studio | `Fn` + `Ctrl` + `1`–`4` / `0` | Switch Bluetooth host / USB (`Fn` + `Q` pair) |
+| HHKB Studio | `Middle button` + `1`–`4` / `B`/`G` | Pointing stick speed (`6`–`9` gesture pad sensitivity) |
+| Windows (AHK) | `Cmd` + `←`/`→` / `↑`/`↓` | Home / End / Ctrl+Home / Ctrl+End |
+| Windows (AHK) | `Cmd` + `Delete` / `Option` + `Delete` | Delete to line start / Delete word (`Ctrl+Backspace`) |
+| Windows (AHK) | `Cmd` + `Tab` / `Q` / `Space` / `Shift+4` | Switch apps / `Alt+F4` / Windows Search / Region screenshot |
+| Windows (AHK) | `Ctrl+Space` | Toggle IME |
+| tmux | `Alt+n` / `Alt+i` | New window / Kill window |
+| tmux | `Alt+h` / `Alt+l` | Previous / Next window |
+| tmux | `Alt+r` / `Alt+S` | Rename window / Sort windows |
+| tmux | `Alt+/` / `Alt+-` | Split pane horizontally / vertically |
+| tmux | `Alt+H/J/K/L` | Resize pane |
+| tmux | `Alt+t` / `Alt+w` / `Alt+s` | Tree / Window / Session chooser (`Alt+j`/`k` cycle sessions, `Alt+N` new) |
+| tmux | `Ctrl+k`, `h/j/k/l` | Select pane (Neovim-aware) |
+| tmux | `Ctrl+f` | File picker popup (`tmux-file-picker`) |
+| WezTerm | `Ctrl+=` / `Ctrl+-` / `Ctrl+0` | Increase / Decrease / Reset font size |
+| WezTerm | `Cmd+Ctrl+f` | Toggle fullscreen |
+| WezTerm | `Shift+Enter` | Insert newline (`\n`) |
+| Neovim | `,` / `,?` | Keymap help popup / Buffer-local keymaps (`which-key.nvim`) |
+| Neovim | `jj` (Insert) | Exit insert mode (`<Esc>`) |
+| Neovim | `<Space><Space>` | Clear search highlight |
+| Neovim | `te` / `Tab` / `Shift+Tab` | New tab / Next tab / Previous tab |
+| Neovim | `Ctrl+k`, `h/j/k/l` | Move to window (`Ctrl+k w` cycle, `Ctrl+k r` rotate) |
+| Neovim | `,d` | Toggle file tree (`NvimTreeToggle`) |
+| Neovim | `Ctrl+j Ctrl+p` / `:D` | Find files / Live grep (`Telescope`) |
+| Neovim | `f` / `F` | Jump / Treesitter jump (`flash.nvim`) |
+| Neovim | `,t` | Pick buffer (`BufferLinePick`) |
+| Neovim (AI) | `,ai` | Toggle Pi in `tmux` split (`sidekick.nvim`) |
+| Neovim (AI) | `,aa` / `,as` / `,ad` | Toggle last CLI / Select CLI (`pi`, `claude`, `codex`, `opencode`) / Detach |
+| Neovim (AI) | `,at` / `,af` / `,av` | Send cursor position / file / visual selection to active CLI pane |
+| Neovim (AI) | `,ap` | Select and send prompt template (`explain`, `review`, `fix`, ...) |
+| Neovim (AI) | `Ctrl+.` | Focus active CLI session |
+| Neovim (AI) | `,Y` (Visual) | Copy `@path:Lstart-end` reference to clipboard |
+| Neovim (Git) | `,gg` / `,gl` / `,gf` | Lazygit popup (`Ctrl+q` hide) / Log / File history (`snacks.nvim`) |
+| Neovim (Git) | `,gy` / `,gY` | Yank / Open Git permalink |
+| Neovim (LSP) | `gd` / `gD` / `gt` / `gr` | Definition / Implementation / Type definition / References |
+| Neovim (LSP) | `K` / `rn` / `,k` | Hover / Rename / Code action |
+| Neovim (LSP) | `Ctrl+n` / `Ctrl+p` / `,cd` / `<Space>a` | Next / Previous / Line / Workspace diagnostics |
+| Pi | `Shift+Enter` / `Alt+Enter` | Insert newline / Queue follow-up |
+| Pi | `Esc` (`pi-vim`) | Switch to Normal mode (`i` for Insert) |
+| Pi | `Ctrl+p` / `Shift+Tab` | Cycle models / Cycle thinking level |
+| Pi | `/login` / `/config` / `/reload` | Provider auth / Toggle extension resources / Reload config |
+| Pi | `/btw` / `/review` / `/answer` | Side chat / Code review / Interactive Q&A (`mitsupi`) |
+| Pi | `/subagents` / `/powerline` / `/websearch` | Subagents / Footer config / Web search |
+| Shell | `d` | Launch `tmux` workspace (left `nvim` + shell, right 2 panes of `c`/`x`/`o`/`p`/`a`) |
+| Shell | `c` / `co` / `o` / `pi` | Launch Claude Code / Codex / OpenCode / Pi |
+| Shell | `wsc` | Create and switch git worktree (`wt switch --create`) |
+
+## Design
+
+### Supply Chain Protection
+
+To reduce exposure to newly published compromised packages, a **3-day minimum release age** policy is enforced consistently across package managers and automated dependency updates:
+
+| Tool | Setting | Value | Config |
+| --- | --- | --- | --- |
+| Renovate | `minimumReleaseAge` | `"3 days"` | `renovate.json` |
+| Bun | `minimumReleaseAge` | `259200` (3 days in seconds) | `home-manager/programs/bun/bunfig.toml` |
+| pnpm | `minimum-release-age` | `4320` (3 days in minutes) | `home-manager/programs/pnpm/rc` |
+
+**Exceptions (0-day / excluded from the age gate):**
+
+- Trusted core tooling and fast-moving AI coding CLIs are excluded so updates apply immediately without being blocked by the 3-day window (e.g., `pnpm`, `@anthropic-ai/claude-code`, `@openai/codex`, `@opencode/cli`, `@google/gemini-cli`, `@modelcontextprotocol/sdk`, `aws-cdk`).
+- Keep exclusion lists in sync between `renovate.json` (`0 days` immediate updates) and `bunfig.toml` / `pnpm/rc`, because `mise` installs global npm packages via the Bun backend (`npm.bun = true`).
+
+**GitHub Actions:**
+
+- Workflow dependencies in `.github/workflows/` are locked via GitHub Actions workflow lockfiles (`.github/workflows/actions.lock`), recording exact commit SHAs, `owner_id`, `repo_id`, and transitive dependencies while keeping readable version tags in workflow files.
+- Regenerate or verify the lockfile with `gh actions-lock` (`github/gh-actions-lock`) / `gh actions-lock --verify-local`.
+
+### HHKB Studio & Aqua Voice
+
+HHKB's `Fn` (`Fn1`) key is handled internally by the keyboard firmware for layer switching and system shortcuts (`Fn + Ctrl + 1`–`4` for Bluetooth switching, `Fn + C` for profile switching) and does not emit a macOS `Fn` (Globe) key event, so it cannot trigger Aqua Voice directly.
+
+To preserve Bluetooth switching, tmux bindings (`Left Alt` + `h/j/k/l` and thumb `Fn` + `H/J/K/L`), left-hand copy/paste, and Aqua Voice without conflicts, `hardware/hhkb-studio/custom.hks` (`Profile1`, shared by macOS and Windows) uses the following layout:
+
+| Key Position | Assignment (`Profile1`) | Purpose |
+| --- | --- | --- |
+| Left of `A` | `Left Ctrl` | Primary `Ctrl` |
+| Right of Right `Shift` | `Fn1` | Dedicated to HHKB system shortcuts (Bluetooth switching `Fn + Ctrl + 1`–`4`, USB `Fn + Ctrl + 0`, profile switching `Fn + C`). `Z/X/C/V` on this layer are left unassigned |
+| Bottom-left | `Left Alt` | tmux navigation (`M-h/j/k/l`, etc.) |
+| Left of `Space` | `Fn3` | Thumb-accessible layer: `H/J/K/L` arrow movement and `Z/X/C/V` shortcuts (`Cmd+Z/X/C/V`, turned into `Ctrl+Z/X/C/V` on Windows by the AutoHotkey script). Using `Fn3` avoids accidentally triggering `Fn1 + C` profile-switch mode |
+| Right of `Space` | `Right Cmd` | General `Cmd` shortcuts (`⌘+Tab`, `⌘+Click`, etc.). Windows turns it into `Right Ctrl` with a Scancode Map |
+| Bottom-right (default Right `Alt` position) | `Right Option` | Dedicated Aqua Voice activation key (no conflict with `Left Ctrl`, `Right Cmd`, or the built-in MacBook keyboard) |
+
+- **HHKB Studio Keymap Tool:** Connect via USB and write `hardware/hhkb-studio/custom.hks` to the keyboard (see the [HHKB Studio Cheat Sheet](#hhkb-studio-cheat-sheet)).
+- **Aqua Voice:** Open **Settings → Keybindings** and assign **Right `Option`** as the activation shortcut. Using a standard HID key instead of OS-level `hidutil`/Karabiner remapping keeps Aqua Voice working consistently across Bluetooth-switched Macs.
+
+## Appendix
+
+### HHKB Studio Cheat Sheet
+
+`hardware/` holds backups of the settings written to the keyboards. Load a `.hks` file in Happy Hacking Keyboard.app (the keymap tool) and write it to the keyboard.
+
+```
+hardware/
+├── hhkb-studio/   HHKB Studio (PD-ID100Y)
+│   ├── factory.hks   Factory settings backup
+│   └── custom.hks    Custom settings
+└── hhkb-hybrid/   HHKB Professional HYBRID (PD-KB800YNS)
+    ├── factory.hks   Factory settings backup
+    └── custom.hks    Custom settings
+```
+
+Key names follow the US layout manual (`Control` is left of `A`, `Delete` is at the right end of the Tab row). `Fn` below is `Fn1`, the key right of right `Shift` in Profile1. `Fn3` (left of `Space`) does not trigger these system operations.
+
+#### Profiles
+
+| No. | Use |
+| --- | --- |
+| 1 | macOS and Windows (customized from the Windows factory settings; Windows also needs the [Installation (Windows)](#installation-windows) steps) |
+| 2 | macOS factory settings |
+| 3 | Windows factory settings |
+| 4 | Windows factory settings |
+
+- After `Fn` + `C`, the LED at the current profile number blinks white. Pressing a number lights the target position white, and the LED turns off when the switch is done.
+- `Fn` + `V` lights the LEDs once each in this order: all four white, the current profile position white, then the connection position blue. All four light blue when connected via USB.
+- The keyboard applies the last used profile at power-on.
+
+#### Bluetooth
+
+Up to four devices can be registered, one per number key `1`–`4`.
+
+| Action | Keys |
+| --- | --- |
+| Pair the first device | `Fn` + `Q` |
+| Pair another device | `Fn` + `Q`, then `Fn` + `Control` + `1`–`4` |
+| Switch to a registered device | `Fn` + `Control` + `1`–`4` |
+| Switch to USB | Plug in the USB cable, then `Fn` + `Control` + `0` |
+| Remove one registration | `Fn` + `Q`, then `Fn` + `Control` + `Delete` + `1`–`4` |
+| Remove all registrations | `Fn` + `Q`, then `Fn` + `Z` + `Delete` |
+| Leave pairing standby or pairing mode | `Fn` + `X` |
+
+##### Pairing
+
+1. Slide the power switch on the back outward to turn the keyboard on (green is visible).
+2. Press `Fn` + `Q` to enter pairing standby. The LEDs flow blue from side to side.
+3. For the first device, just wait. For another device, choose a slot with `Fn` + `Control` + a number key. Pairing mode starts when the LED at that position blinks blue quickly.
+4. On the device, select `HHKB-Studio<number>` in the Bluetooth settings and enter the displayed number.
+5. The LEDs turn off when the connection completes.
+
+- Choosing a registered number overwrites the old registration.
+- Plugging in a USB cable alone does not switch to USB.
+
+##### Power saving and battery
+
+- On battery, the keyboard enters power-saving mode after 30 minutes without input (10 minutes in pairing mode).
+- Press `Return` to wake it. When powered via USB or with DIP switch SW6 on, any key wakes it.
+- The leftmost LED blinking orange once every 30 seconds means the battery is low. Blinking twice every 15 seconds means the batteries need replacing.
+
+#### Pointing stick and gesture pad
+
+- Hold the middle mouse button (`Fn2`) and press `1`–`4` (cursor speed, 4 levels), `B`/`G` (fine-tune, 28 steps), or `6`–`9` (gesture pad sensitivity).
+- The cursor speed starts at level 1. Choose a rough level first, then fine-tune with `B` / `G`.
+- The LEDs blink white twice when fine-tuning reaches the minimum or maximum.
+- The gesture pad sensitivity starts at medium.
+
+#### References
+
+- [Key operations for pairing and switching modes](https://happyhackingkb.com/manual/studio/ug-us/jp/ug/topic/use_fnkeys_ope.html)
+- [Connecting via Bluetooth](https://happyhackingkb.com/manual/studio/ug-us/jp/ug/topic/connect_bluetooth.html)
+- [Switching the connected device](https://happyhackingkb.com/manual/studio/ug-us/jp/ug/topic/connect_device_switch.html)
+- [LED indicator states](https://happyhackingkb.com/manual/studio/ug-us/jp/ug/topic/led_status.html)
+- [Profiles](https://happyhackingkb.com/manual/studio/ug-us/jp/ug/topic/profile.html)
+- [Pointing stick speed](https://happyhackingkb.com/manual/studio/ug-us/jp/ug/topic/set_pointingstick_speed.html)
+
+### Installation (Windows)
 
 Windows uses the same HHKB Studio profile as macOS (Profile1 in `hardware/hhkb-studio/custom.hks`), so switching the Bluetooth connection between the two needs no profile switch. A Scancode Map registry entry and an AutoHotkey v2 script, `windows/autohotkey/mac-keybindings.ahk`, turn the Mac keys into their Windows equivalents.
 
@@ -158,9 +353,9 @@ Windows uses the same HHKB Studio profile as macOS (Profile1 in `hardware/hhkb-s
 
 5. **Check.** Right ◇ + `C` / `V` and `Fn3` + `C` / `V` copy and paste, and right ◇ + `L` in a browser moves to the address bar instead of locking the screen.
 
-### Key bindings
+#### Key conversion notes
 
-Profile1 sends Mac keys, and Windows converts them as follows.
+Profile1 sends Mac keys, and Windows converts them as follows (see [Shortcuts](#shortcuts) for the mapped Mac shortcuts).
 
 | Key | Arrives on Windows as | Converted by |
 | --- | --- | --- |
@@ -172,21 +367,7 @@ The script remaps only right Ctrl combinations for the Command key, so left Ctrl
 
 If `Fn3` + `C` opens Copilot (Win + C), the script is not running or is out of date (pull and choose Reload Script from the tray icon), or the focused window runs as administrator, which a script started without administrator rights cannot remap.
 
-The script also maps these Mac shortcuts.
-
-| Mac shortcut | Windows action |
-| --- | --- |
-| Command + ←/→ | Home / End |
-| Command + ↑/↓ | Ctrl+Home / Ctrl+End |
-| Command + Delete | Delete to line start |
-| Option + Delete | Ctrl+Backspace (delete word) |
-| Command + Tab | Switch apps |
-| Command + Q | Alt+F4 |
-| Command + Space | Windows Search |
-| Command + Shift + 4 | Region screenshot |
-| Control + Space | Toggle IME |
-
-### Update and uninstall
+#### Update and uninstall
 
 ```powershell
 # Pull the latest script and restart it (#SingleInstance Force replaces the running one)
@@ -199,155 +380,6 @@ Remove-Item (Join-Path ([Environment]::GetFolderPath('Startup')) 'mac-keybinding
 # Restore the right Win key (as administrator, then restart Windows)
 Remove-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Keyboard Layout' -Name 'Scancode Map'
 ```
-
-## Usage
-
-Daily update (MCP configuration and nix-darwin)
-
-```bash
-make
-```
-
-Update all dependencies and apply changes (flake.lock + nvfetcher + MCP + nix-darwin)
-
-```bash
-make update
-```
-
-Clean up old Nix generations and free up disk space
-
-```bash
-make gc
-```
-
-## Design
-
-### Supply Chain Protection
-
-To reduce exposure to newly published compromised packages, a **3-day minimum release age** policy is enforced consistently across package managers and automated dependency updates:
-
-| Tool | Setting | Value | Config |
-| --- | --- | --- | --- |
-| Renovate | `minimumReleaseAge` | `"3 days"` | `renovate.json` |
-| Bun | `minimumReleaseAge` | `259200` (3 days in seconds) | `home-manager/programs/bun/bunfig.toml` |
-| pnpm | `minimum-release-age` | `4320` (3 days in minutes) | `home-manager/programs/pnpm/rc` |
-
-**Exceptions (0-day / excluded from the age gate):**
-
-- Trusted core tooling and fast-moving AI coding CLIs are excluded so updates apply immediately without being blocked by the 3-day window (e.g., `pnpm`, `@anthropic-ai/claude-code`, `@openai/codex`, `@opencode/cli`, `@google/gemini-cli`, `@modelcontextprotocol/sdk`, `aws-cdk`).
-- Keep exclusion lists in sync between `renovate.json` (`0 days` immediate updates) and `bunfig.toml` / `pnpm/rc`, because `mise` installs global npm packages via the Bun backend (`npm.bun = true`).
-
-**GitHub Actions:**
-
-- Workflow dependencies in `.github/workflows/` are locked via GitHub Actions workflow lockfiles (`.github/workflows/actions.lock`), recording exact commit SHAs, `owner_id`, `repo_id`, and transitive dependencies while keeping readable version tags in workflow files.
-- Regenerate or verify the lockfile with `gh actions-lock` (`github/gh-actions-lock`) / `gh actions-lock --verify-local`.
-
-### HHKB Studio & Aqua Voice
-
-HHKB's `Fn` (`Fn1`) key is handled internally by the keyboard firmware for layer switching and system shortcuts (`Fn + Ctrl + 1`–`4` for Bluetooth switching, `Fn + C` for profile switching) and does not emit a macOS `Fn` (Globe) key event, so it cannot trigger Aqua Voice directly.
-
-To preserve Bluetooth switching, tmux bindings (`Left Alt` + `h/j/k/l` and thumb `Fn` + `H/J/K/L`), left-hand copy/paste, and Aqua Voice without conflicts, `hardware/hhkb-studio/custom.hks` (`Profile1`, shared by macOS and Windows) uses the following layout:
-
-| Key Position | Assignment (`Profile1`) | Purpose |
-| --- | --- | --- |
-| Left of `A` | `Left Ctrl` | Primary `Ctrl` |
-| Right of Right `Shift` | `Fn1` | Dedicated to HHKB system shortcuts (Bluetooth switching `Fn + Ctrl + 1`–`4`, USB `Fn + Ctrl + 0`, profile switching `Fn + C`). `Z/X/C/V` on this layer are left unassigned |
-| Bottom-left | `Left Alt` | tmux navigation (`M-h/j/k/l`, etc.) |
-| Left of `Space` | `Fn3` | Thumb-accessible layer: `H/J/K/L` arrow movement and `Z/X/C/V` shortcuts (`Cmd+Z/X/C/V`, turned into `Ctrl+Z/X/C/V` on Windows by the AutoHotkey script). Using `Fn3` avoids accidentally triggering `Fn1 + C` profile-switch mode |
-| Right of `Space` | `Right Cmd` | General `Cmd` shortcuts (`⌘+Tab`, `⌘+Click`, etc.). Windows turns it into `Right Ctrl` with a Scancode Map |
-| Bottom-right (default Right `Alt` position) | `Right Option` | Dedicated Aqua Voice activation key (no conflict with `Left Ctrl`, `Right Cmd`, or the built-in MacBook keyboard) |
-
-- **HHKB Studio Keymap Tool:** Connect via USB and write `hardware/hhkb-studio/custom.hks` to the keyboard (see the [HHKB Studio Cheat Sheet](#hhkb-studio-cheat-sheet)).
-- **Aqua Voice:** Open **Settings → Keybindings** and assign **Right `Option`** as the activation shortcut. Using a standard HID key instead of OS-level `hidutil`/Karabiner remapping keeps Aqua Voice working consistently across Bluetooth-switched Macs.
-
-## HHKB Studio Cheat Sheet
-
-`hardware/` holds backups of the settings written to the keyboards. Load a `.hks` file in Happy Hacking Keyboard.app (the keymap tool) and write it to the keyboard.
-
-```
-hardware/
-├── hhkb-studio/   HHKB Studio (PD-ID100Y)
-│   ├── factory.hks   Factory settings backup
-│   └── custom.hks    Custom settings
-└── hhkb-hybrid/   HHKB Professional HYBRID (PD-KB800YNS)
-    ├── factory.hks   Factory settings backup
-    └── custom.hks    Custom settings
-```
-
-Key names follow the US layout manual (`Control` is left of `A`, `Delete` is at the right end of the Tab row). `Fn` below is `Fn1`, the key right of right `Shift` in Profile1. `Fn3` (left of `Space`) does not trigger these system operations.
-
-### Profiles
-
-| No. | Use |
-| --- | --- |
-| 1 | macOS and Windows (customized from the Windows factory settings; Windows also needs the [Installation (Windows)](#installation-windows) steps) |
-| 2 | macOS factory settings |
-| 3 | Windows factory settings |
-| 4 | Windows factory settings |
-
-| Action | Keys |
-| --- | --- |
-| Switch | `Fn` + `C`, then `1`–`4` |
-| Show the current profile and connection | `Fn` + `V` |
-| Cancel switching | `Fn` + `X` |
-
-- After `Fn` + `C`, the LED at the current profile number blinks white. Pressing a number lights the target position white, and the LED turns off when the switch is done.
-- `Fn` + `V` lights the LEDs once each in this order: all four white, the current profile position white, then the connection position blue. All four light blue when connected via USB.
-- The keyboard applies the last used profile at power-on.
-
-### Bluetooth
-
-Up to four devices can be registered, one per number key `1`–`4`.
-
-| Action | Keys |
-| --- | --- |
-| Pair the first device | `Fn` + `Q` |
-| Pair another device | `Fn` + `Q`, then `Fn` + `Control` + `1`–`4` |
-| Switch to a registered device | `Fn` + `Control` + `1`–`4` |
-| Switch to USB | Plug in the USB cable, then `Fn` + `Control` + `0` |
-| Remove one registration | `Fn` + `Q`, then `Fn` + `Control` + `Delete` + `1`–`4` |
-| Remove all registrations | `Fn` + `Q`, then `Fn` + `Z` + `Delete` |
-| Leave pairing standby or pairing mode | `Fn` + `X` |
-
-#### Pairing
-
-1. Slide the power switch on the back outward to turn the keyboard on (green is visible).
-2. Press `Fn` + `Q` to enter pairing standby. The LEDs flow blue from side to side.
-3. For the first device, just wait. For another device, choose a slot with `Fn` + `Control` + a number key. Pairing mode starts when the LED at that position blinks blue quickly.
-4. On the device, select `HHKB-Studio<number>` in the Bluetooth settings and enter the displayed number.
-5. The LEDs turn off when the connection completes.
-
-- Choosing a registered number overwrites the old registration.
-- Plugging in a USB cable alone does not switch to USB.
-
-#### Power saving and battery
-
-- On battery, the keyboard enters power-saving mode after 30 minutes without input (10 minutes in pairing mode).
-- Press `Return` to wake it. When powered via USB or with DIP switch SW6 on, any key wakes it.
-- The leftmost LED blinking orange once every 30 seconds means the battery is low. Blinking twice every 15 seconds means the batteries need replacing.
-
-### Pointing stick and gesture pad
-
-Hold the middle mouse button (`Fn2`) and press the following keys.
-
-| Action | Keys |
-| --- | --- |
-| Cursor speed (4 levels) | Middle button + `1` (slow) to `4` (fast) |
-| Fine-tune cursor speed (28 steps) | Middle button + `B` (slower) / `G` (faster) |
-| Gesture pad sensitivity | Middle button + `6` (low) / `7` (medium) / `8` (high) / `9` (highest) |
-
-- The cursor speed starts at level 1. Choose a rough level first, then fine-tune with `B` / `G`.
-- The LEDs blink white twice when fine-tuning reaches the minimum or maximum.
-- The gesture pad sensitivity starts at medium.
-
-### References
-
-- [Key operations for pairing and switching modes](https://happyhackingkb.com/manual/studio/ug-us/jp/ug/topic/use_fnkeys_ope.html)
-- [Connecting via Bluetooth](https://happyhackingkb.com/manual/studio/ug-us/jp/ug/topic/connect_bluetooth.html)
-- [Switching the connected device](https://happyhackingkb.com/manual/studio/ug-us/jp/ug/topic/connect_device_switch.html)
-- [LED indicator states](https://happyhackingkb.com/manual/studio/ug-us/jp/ug/topic/led_status.html)
-- [Profiles](https://happyhackingkb.com/manual/studio/ug-us/jp/ug/topic/profile.html)
-- [Pointing stick speed](https://happyhackingkb.com/manual/studio/ug-us/jp/ug/topic/set_pointingstick_speed.html)
 
 ## Troubleshooting
 
