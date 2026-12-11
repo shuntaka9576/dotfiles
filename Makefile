@@ -35,8 +35,9 @@ MISE_TOML := home-manager/programs/mise/mise.toml
 DEFAULT_PYTHON_PKGS := home-manager/programs/mise/.default-python-packages
 DEFAULT_GO_PKGS := home-manager/programs/mise/.default-go-packages
 CLAUDE_VERSION := home-manager/programs/claude/.claude-version
+PI_SETTINGS := home-manager/programs/pi/settings.json
 
-tools: $(STAMPS_DIR)/tools-install $(STAMPS_DIR)/tools-default-packages $(STAMPS_DIR)/tools-claude
+tools: $(STAMPS_DIR)/tools-install $(STAMPS_DIR)/tools-default-packages $(STAMPS_DIR)/tools-claude $(STAMPS_DIR)/tools-pi
 
 $(STAMPS_DIR)/tools-install: $(MISE_TOML)
 	mise install
@@ -51,6 +52,11 @@ $(STAMPS_DIR)/tools-default-packages: $(DEFAULT_PYTHON_PKGS) $(DEFAULT_GO_PKGS) 
 
 $(STAMPS_DIR)/tools-claude: $(CLAUDE_VERSION)
 	@bash home-manager/programs/claude/install.sh
+	@mkdir -p $(STAMPS_DIR)
+	@touch $@
+
+$(STAMPS_DIR)/tools-pi: $(PI_SETTINGS) $(STAMPS_DIR)/tools-install
+	mise exec -- pi update --extensions
 	@mkdir -p $(STAMPS_DIR)
 	@touch $@
 
@@ -76,9 +82,14 @@ tools-claude:
 	@mkdir -p $(STAMPS_DIR)
 	@touch $(STAMPS_DIR)/tools-claude
 
+tools-pi:
+	mise exec -- pi update --extensions
+	@mkdir -p $(STAMPS_DIR)
+	@touch $(STAMPS_DIR)/tools-pi
+
 clean-stamps:
 	rm -rf $(STAMPS_DIR)
 
 clean: clean-mcp clean-stamps tools-prune gc
 
-.PHONY: all init update switch mcp clean-mcp gc gc-dry fmt tools tools-install tools-upgrade tools-prune tools-default-packages tools-claude clean-stamps clean
+.PHONY: all init update switch mcp clean-mcp gc gc-dry fmt tools tools-install tools-upgrade tools-prune tools-default-packages tools-claude tools-pi clean-stamps clean

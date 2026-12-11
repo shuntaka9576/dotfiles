@@ -1,0 +1,36 @@
+{
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "theme": "Tokyo Night Storm",
+  "quietStartup": "header",
+  "collapseChangelog": true,
+  "defaultThinkingLevel": "high",
+  "steeringMode": "all",
+  "followUpMode": "all",
+  "terminal": {
+    "showImages": true
+  },
+  "packages": [
+    "npm:pi-web-access",
+    {
+      "source": "npm:mitsupi",
+      "extensions": [
+        "extensions/*.ts",
+        "!extensions/files.ts",
+        "!extensions/prompt-editor.ts",
+        "!extensions/go-to-bed.ts",
+        "!extensions/whimsical.ts"
+      ]
+    },
+    "npm:pi-subagents",
+    "npm:pi-powerline-footer",
+    "npm:pi-vim"
+  ],
+  "lastChangelogVersion": "1.9.1",
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"npm:mitsupi\",\"scope\":\"user\"}": "1.6.0",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
+    "{\"source\":\"npm:pi-powerline-footer\",\"scope\":\"user\"}": "0.22.0"
+  },
+  "radiusIntroShown": true
+}

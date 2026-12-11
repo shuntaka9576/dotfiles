@@ -320,3 +320,17 @@ if (existsSync(codexBasePath)) {
   writeFileSync(codexOutPath, tomlContent)
   console.log(`[sync-mcp] Updated ${codexOutPath}`)
 }
+
+// --- Pi ---
+// Pi v1.9+ のビルトイン MCP (~/.pi/agent/mcp.json) へ mcpServers を同期
+const piMcpOutPath = `${HOME}/.pi/agent/mcp.json`
+{
+  const piMcp = {
+    $schema: "https://pi.dev/schemas/mcp.schema.json",
+    mcpServers: mcpCode.mcpServers ?? {},
+  }
+  const outDir = dirname(piMcpOutPath)
+  if (!existsSync(outDir)) mkdirSync(outDir, { recursive: true })
+  writeFileSync(piMcpOutPath, JSON.stringify(piMcp, null, 2) + "\n")
+  console.log(`[sync-mcp] Updated ${piMcpOutPath}`)
+}

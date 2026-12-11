@@ -36,6 +36,7 @@
     ./programs/opencode/default.nix
     ./programs/packages/default.nix
     ./programs/pet/default.nix
+    ./programs/pi/default.nix
     ./programs/pnpm/default.nix
     ./programs/rmux/default.nix
     ./programs/stylua/default.nix
