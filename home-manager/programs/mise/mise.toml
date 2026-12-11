@@ -3,7 +3,7 @@ node.gpg_verify = false
 
 [tools]
 node = "26.14.0"
-python = "3.15.2"
+python = "3.15.3"
 rust = { version = "latest", targets = "aarch64-apple-darwin", components = "rust-src,clippy,rust-analyzer,llvm-tools" }
 go = "1.27.4"
 "npm:pnpm" = "12.26.0"
