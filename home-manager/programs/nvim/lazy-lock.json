@@ -41,6 +41,7 @@
   "vim-gin": { "branch": "main", "commit": "24cce091cfa32c013bc53cf4ff8f721d6690cf24" },
   "vim-goimports": { "branch": "master", "commit": "66e23a2a5f76d8a18eea0258c733f23969a607a3" },
   "vim-vsnip": { "branch": "master", "commit": "9bcfabea653abdcdac584283b5097c3f8760abaa" },
+  "which-key.nvim": { "branch": "main", "commit": "3aab2147e74890957785941f0c1ad87d0a44c15a" },
   "window-picker": { "branch": "main", "commit": "6382540b2ae5de6c793d4aa2e3fe6dbb518505ec" },
   "winresizer": { "branch": "master", "commit": "299076f7f79e2e2f7706b2dfacbb3c074ce53257" },
   "zig.vim": { "branch": "master", "commit": "1a1112eec20e28c832a06ddb1d0060f6ce652372" }

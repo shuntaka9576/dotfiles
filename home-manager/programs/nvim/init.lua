@@ -882,6 +882,27 @@ require("lazy").setup({
     end,
   },
   {
+    "folke/which-key.nvim",
+    event = "VeryLazy",
+    opts = {
+      preset = "helix",
+      spec = {
+        { "<leader>a", group = "ai", mode = { "n", "x" } },
+        { "<leader>g", group = "git", mode = { "n", "x" } },
+        { "<leader>c", group = "code" },
+      },
+    },
+    keys = {
+      {
+        "<leader>?",
+        function()
+          require("which-key").show({ global = false })
+        end,
+        desc = "Buffer Local Keymaps (which-key)",
+      },
+    },
+  },
+  {
     "folke/sidekick.nvim",
     event = "VeryLazy",
     opts = {
