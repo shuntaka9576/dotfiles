@@ -307,7 +307,9 @@ Up to four devices can be registered, one per number key `1`–`4`.
 - [Profiles](https://happyhackingkb.com/manual/studio/ug-us/jp/ug/topic/profile.html)
 - [Pointing stick speed](https://happyhackingkb.com/manual/studio/ug-us/jp/ug/topic/set_pointingstick_speed.html)
 
-### Installation (Windows)
+<a id="installation-windows"></a>
+<details>
+<summary><h3>Installation (Windows)</h3></summary>
 
 Windows uses the same HHKB Studio profile as macOS (Profile1 in `hardware/hhkb-studio/custom.hks`), so switching the Bluetooth connection between the two needs no profile switch. A Scancode Map registry entry and an AutoHotkey v2 script, `windows/autohotkey/mac-keybindings.ahk`, turn the Mac keys into their Windows equivalents.
 
@@ -380,6 +382,8 @@ Remove-Item (Join-Path ([Environment]::GetFolderPath('Startup')) 'mac-keybinding
 # Restore the right Win key (as administrator, then restart Windows)
 Remove-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Keyboard Layout' -Name 'Scancode Map'
 ```
+
+</details>
 
 ## Troubleshooting
 
