@@ -8,13 +8,13 @@
 {
   agentoast = {
     pname = "agentoast";
-    version = "v0.51.0";
+    version = "v0.52.0";
     src = fetchFromGitHub {
       owner = "shuntaka9576";
       repo = "agentoast";
-      rev = "v0.51.0";
+      rev = "v0.52.0";
       fetchSubmodules = false;
-      sha256 = "sha256-mB5z8Xg6fnARvU3NxKIAYXLsQwmijIRp+kwvgrpumTY=";
+      sha256 = "sha256-vZ03PYNA5uEBeHLXmf3wbCqkRevnutK1lLVvIXutaKo=";
     };
   };
   anthropic-skills = {
@@ -31,15 +31,15 @@
   };
   gh-infra = {
     pname = "gh-infra";
-    version = "d72d7e967c25cb3db634096aaa509567e4ea8647";
+    version = "d8adcf0734e4683b399db138d8df3761e3867be0";
     src = fetchFromGitHub {
       owner = "babarot";
       repo = "gh-infra";
-      rev = "d72d7e967c25cb3db634096aaa509567e4ea8647";
+      rev = "d8adcf0734e4683b399db138d8df3761e3867be0";
       fetchSubmodules = false;
-      sha256 = "sha256-W5po0cZxYgekgl5NdXfx7QHeEdbn9HzDCp6maH0L/FI=";
+      sha256 = "sha256-ekVunh9eNVLmBUKrk6b/IXgejw5SCrD1qAZ268tDlXs=";
     };
-    date = "2026-12-06";
+    date = "2026-12-09";
   };
   google-workspace-cli = {
     pname = "google-workspace-cli";
@@ -76,13 +76,13 @@
   };
   worktrunk = {
     pname = "worktrunk";
-    version = "v0.83.0";
+    version = "v0.84.0";
     src = fetchFromGitHub {
       owner = "max-sixty";
       repo = "worktrunk";
-      rev = "v0.83.0";
+      rev = "v0.84.0";
       fetchSubmodules = false;
-      sha256 = "sha256-yAdnbLzbNtWvDbEK4vKSutKxO8fGXlShjaHleFtkzTg=";
+      sha256 = "sha256-0Mc6Mq7hGDqUYnZvYoVS6zt/Zv7q4F6CE+B9AosPuL4=";
     };
   };
   zenn-markdown-skill = {
