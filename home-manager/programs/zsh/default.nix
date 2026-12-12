@@ -6,6 +6,7 @@
 }:
 let
   claudeBase = "claude --chrome --dangerously-skip-permissions --enable-auto-mode";
+  agyBase = "agy --dangerously-skip-permissions";
 in
 {
   programs.zsh = {
@@ -16,6 +17,7 @@ in
       rm = "rm";
       # NOTE: Stopped passing /plan because it pollutes conversation history
       # c = "claude --chrome --dangerously-skip-permissions <<< '/plan'";
+      a = agyBase;
       c = claudeBase;
       co = "codex";
       cm = "cargo make";
@@ -68,7 +70,7 @@ in
           x|codex) AGENT_CMD="co" ;;
           o|opencode) AGENT_CMD="o" ;;
           p|pi) AGENT_CMD="pi" ;;
-          a|agy) AGENT_CMD="agy" ;;
+          a|agy) AGENT_CMD="a" ;;
           *) AGENT_CMD="c" ;;
         esac
 
