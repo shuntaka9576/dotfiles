@@ -118,6 +118,7 @@
       "antigravity"
       "antigravity-cli"
       "antigravity-ide"
+      "etcher"
     ];
     masApps = {
       "Kindle" = 302584613;
