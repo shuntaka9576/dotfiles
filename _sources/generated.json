@@ -13,12 +13,12 @@
             "name": null,
             "owner": "shuntaka9576",
             "repo": "agentoast",
-            "rev": "v0.51.0",
-            "sha256": "sha256-mB5z8Xg6fnARvU3NxKIAYXLsQwmijIRp+kwvgrpumTY=",
+            "rev": "v0.56.0",
+            "sha256": "sha256-9YeQj5V0raaQuI+7oA4FXdcvuxerzoFR/qtWumRVUps=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "v0.51.0"
+        "version": "v0.56.0"
     },
     "anthropic-skills": {
         "cargoLock": null,
@@ -43,7 +43,7 @@
     },
     "gh-infra": {
         "cargoLock": null,
-        "date": "2026-12-06",
+        "date": "2026-12-14",
         "extract": null,
         "name": "gh-infra",
         "passthru": null,
@@ -55,12 +55,12 @@
             "name": null,
             "owner": "babarot",
             "repo": "gh-infra",
-            "rev": "d72d7e967c25cb3db634096aaa509567e4ea8647",
-            "sha256": "sha256-W5po0cZxYgekgl5NdXfx7QHeEdbn9HzDCp6maH0L/FI=",
+            "rev": "18eb281ae8f933173958c4caddbbc8e3d6c96bd6",
+            "sha256": "sha256-CjDHYVpAiv1CDkin/U5ik5JkRWR3/kek2+ZfSJo9JMk=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "d72d7e967c25cb3db634096aaa509567e4ea8647"
+        "version": "18eb281ae8f933173958c4caddbbc8e3d6c96bd6"
     },
     "google-workspace-cli": {
         "cargoLock": null,
@@ -139,12 +139,12 @@
             "name": null,
             "owner": "max-sixty",
             "repo": "worktrunk",
-            "rev": "v0.83.0",
-            "sha256": "sha256-yAdnbLzbNtWvDbEK4vKSutKxO8fGXlShjaHleFtkzTg=",
+            "rev": "v0.85.1",
+            "sha256": "sha256-O/UZ4wruEl4mifOHiBjv6YAzk0sHa5wEL+vrlYe/VXs=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "v0.83.0"
+        "version": "v0.85.1"
     },
     "zenn-markdown-skill": {
         "cargoLock": null,
