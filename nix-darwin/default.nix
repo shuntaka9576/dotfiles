@@ -116,7 +116,6 @@
       "shuntaka9576/tap/agentoast"
       "stablyai/orca/orca"
       "antigravity"
-      "antigravity-cli"
       "antigravity-ide"
       "etcher"
     ];

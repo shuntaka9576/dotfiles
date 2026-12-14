@@ -1,6 +1,10 @@
 [settings]
 node.gpg_verify = false
 
+[env]
+# Keep agy pinned to the version below instead of letting it update itself
+AGY_CLI_DISABLE_AUTO_UPDATE = "true"
+
 [tools]
 node = "26.15.0"
 python = "3.15.3"
@@ -10,6 +14,7 @@ go = "1.27.5"
 bun = "1.4.5"
 yarn = "4.19.0"
 gcloud = "559.0.0"
+"aqua:google-antigravity/antigravity-cli" = "1.5.30"
 
 # Global NPM packages (installed via bun backend)
 "npm:jwt-cli" = "2.0.0"
