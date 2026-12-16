@@ -221,7 +221,41 @@ export PATH="$PNPM_HOME:$PATH"
 export CC=/usr/bin/clang
 
 export AWS_ASSUME_ROLE_TTL=12h
-eval "$(aws-vault --completion-script-zsh)"
+# aws-vault completion
+# The upstream script (--completion-script-zsh) passes the command name itself to
+# --completion-bash, which makes kingpin always return subcommands. Pass args only.
+_aws-vault() {
+  # aws-vault exec [flags] <profile> [--] <cmd> ... → complete <cmd> as a normal command
+  if [[ $words[2] == exec ]]; then
+    local i=3 profile_idx=0
+    while (( i < CURRENT )); do
+      case $words[i] in
+        -d|-t|--duration|--mfa-token|--region|--backend|--prompt|--keychain) (( i += 2 )); continue ;;
+        -*) ;;
+        *) profile_idx=$i; break ;;
+      esac
+      (( i++ ))
+    done
+    if (( profile_idx > 0 )); then
+      local start=$(( profile_idx + 1 ))
+      [[ $words[start] == -- ]] && (( start++ ))
+      if (( CURRENT >= start )); then
+        shift $(( start - 1 )) words
+        (( CURRENT -= start - 1 ))
+        _normal
+        return
+      fi
+    fi
+  fi
+
+  local -a matches
+  matches=(${(f)"$(aws-vault --completion-bash "${(@)words[2,CURRENT]}" 2>/dev/null)"})
+  compadd -a matches
+  if [[ $compstate[nmatches] -eq 0 && $words[CURRENT] != -* ]]; then
+    _files
+  fi
+}
+compdef _aws-vault aws-vault
 
 # tab complete disable
 unsetopt BEEP
