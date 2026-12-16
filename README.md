@@ -229,6 +229,29 @@ To preserve Bluetooth switching, tmux bindings (`Left Alt` + `h/j/k/l` and thumb
 - **HHKB Studio Keymap Tool:** Connect via USB and write `hardware/hhkb-studio/custom.hks` to the keyboard (see the [HHKB Studio Cheat Sheet](#hhkb-studio-cheat-sheet)).
 - **Aqua Voice:** Open **Settings → Keybindings** and assign **Right `Option`** as the activation shortcut. Using a standard HID key instead of OS-level `hidutil`/Karabiner remapping keeps Aqua Voice working consistently across Bluetooth-switched Macs.
 
+### macOS Menu Bar
+
+Only part of the menu bar can be managed declaratively with nix-darwin:
+
+| What | Managed by nix? | How |
+| --- | --- | --- |
+| Order of items | Yes | `system.defaults.CustomUserPreferences` in `nix-darwin/default.nix` |
+| Visibility of third-party app items | No | **System Settings → Menu Bar → Allow in the Menu Bar** (manual) |
+| Visibility / format of built-in items (Bluetooth, Sound, battery %, clock) | Yes | `system.defaults.controlcenter`, `system.defaults.menuExtraClock` |
+
+**Order:** macOS stores each item's position in the owning app's defaults as `"NSStatusItem Preferred Position <name>"`, measured in pixels from the right edge (larger = further left). `<name>` is chosen by the app (`Item-0`, a UUID, or `Sound`/`Battery`/`WiFi` for Control Center), so read the real key from the app's defaults instead of guessing:
+
+```bash
+defaults read <bundle-id> | grep "NSStatusItem Preferred Position"
+```
+
+- The value is read only when the app creates its status item, so after `darwin-rebuild switch` restart the app (`killall ControlCenter` for built-in items) to apply it.
+- Rearranging with `⌘`-drag overwrites the value until the next switch and restart. To change the order, `⌘`-drag the items into place, read the new values, and copy them into `nix-darwin/default.nix`.
+- Positions are pixel offsets, so adding or removing items, or icons changing width, can swap neighbors. Re-capture the values when that happens.
+- Only apps that persist their position (i.e., the key appears after a `⌘`-drag) can be ordered this way.
+
+**Visibility:** on macOS 26, the per-app toggles are stored in the protected `~/Library/Group Containers/group.com.apple.secure-control-center-preferences` container, which cannot be read or written from the shell. They persist across reboots but must be set again by hand on a new Mac.
+
 ## Appendix
 
 ### HHKB Studio Cheat Sheet

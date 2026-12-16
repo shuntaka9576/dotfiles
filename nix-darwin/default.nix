@@ -184,5 +184,22 @@
         "/Applications/Codex.app"
       ];
     };
+
+    # メニューバーの並び順（左 → 右）
+    #   Agentoast → Paco → Aqua Voice → Sound → Battery → Cloudflare WARP → Wi-Fi → (Control Center, Clock)
+    # 値は右端からの距離(px)。大きいほど左に配置される。
+    # 表示/非表示は System Settings > Menu Bar で管理（保護領域に保存されるため nix では管理不可）。
+    CustomUserPreferences = {
+      "jp.kiok.paco"."NSStatusItem Preferred Position Item-0" = 382;
+      "com.shuntaka.agentoast"."NSStatusItem Preferred Position Item-0" = 419;
+      "com.electron.aqua-voice"."NSStatusItem Preferred Position b4aa937a-bdca-4a94-b636-56bae20bc43c" =
+        345;
+      "com.apple.controlcenter" = {
+        "NSStatusItem Preferred Position Sound" = 307;
+        "NSStatusItem Preferred Position Battery" = 265;
+        "NSStatusItem Preferred Position WiFi" = 185;
+      };
+      "com.cloudflare.1dot1dot1dot1.macos"."NSStatusItem Preferred Position Item-0" = 223;
+    };
   };
 }
