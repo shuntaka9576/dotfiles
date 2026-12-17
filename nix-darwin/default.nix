@@ -108,6 +108,7 @@
       "codex-app"
       "plamo-translate"
       "keycastr"
+      "karabiner-elements"
       "kiro-cli"
       "grok-build"
       "google-drive"

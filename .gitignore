@@ -7,3 +7,4 @@ home-manager/programs/codex/config.local.toml
 home-manager/programs/opencode/.opencode.jsonc
 .stamps/
 home-manager/programs/claude/keybindings.json.bak
+home-manager/programs/karabiner/config/automatic_backups/

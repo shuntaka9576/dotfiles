@@ -31,6 +31,7 @@
     ./programs/git/default.nix
     ./programs/lazygit/default.nix
     ./programs/kiro/default.nix
+    ./programs/karabiner/default.nix
     ./programs/memo/default.nix
     ./programs/mise/default.nix
     ./programs/nvim/default.nix
