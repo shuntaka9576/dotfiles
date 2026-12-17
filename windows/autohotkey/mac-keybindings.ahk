@@ -16,20 +16,45 @@
 >^+Up::Send "^+{Home}"
 >^+Down::Send "^+{End}"
 
-; --- Option + 矢印 (Fn3+最下段左+H/L) ---
+; --- 左◇+H/J/K/L で矢印 (Mac では Karabiner-Elements で同じ変換をしている) ---
+; Profile1 の左◇は左Win (Mac の Command) を送る。Win+L (画面ロック) は DisableLockWorkstation で無効にしてある前提 (README 参照)。
+<#h::Send "{Left}"
+<#j::Send "{Down}"
+<#k::Send "{Up}"
+<#l::Send "{Right}"
+<#+h::Send "+{Left}"
+<#+j::Send "+{Down}"
+<#+k::Send "+{Up}"
+<#+l::Send "+{Right}"
+<#!h::Send "^{Left}"                    ; 左◇+最下段左+H/L で単語移動 (Mac の Option+←/→)
+<#!l::Send "^{Right}"
+<#!+h::Send "^+{Left}"
+<#!+l::Send "^+{Right}"
+
+; --- Option + 矢印 ---
 ; 代わりに Alt+←/→ (ブラウザの戻る/進む) は使えなくなる。Mac でも Option+←/→ は単語移動なので操作感は同じ。
 !Left::Send "^{Left}"
 !Right::Send "^{Right}"
 !+Left::Send "^+{Left}"
 !+Right::Send "^+{Right}"
 
-; --- Command + Z/X/C/V (Fn3+Z/X/C/V) ---
-; Profile1 の Fn3 レイヤーは左Win (Mac の Command) 付きで送るので、Ctrl に置き換える。
+; --- Command + Z/X/C/V (左◇+Z/X/C/V) ---
+; Profile1 の左◇は左Win (Mac の Command) を送るので、Ctrl に置き換える。
 ; 左Win は Scancode Map で置き換えない (ノート PC の内蔵キーボードの Win キーまで変わってしまうため)。
 <#z::Send "^z"
 <#x::Send "^x"
 <#c::Send "^c"
 <#v::Send "^v"
+
+; --- Command + P/E/S/R/T/I/U (左◇+各キー) ---
+; そのままだと Win+E (エクスプローラー) や Win+R (ファイル名を指定して実行) などになるので Ctrl に置き換える。
+<#p::Send "^p"
+<#e::Send "^e"
+<#s::Send "^s"
+<#r::Send "^r"
+<#t::Send "^t"
+<#i::Send "^i"
+<#u::Send "^u"
 
 ; --- 削除 ---
 >^Backspace::Send "+{Home}{Backspace}"  ; Command+Delete で行頭まで削除

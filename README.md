@@ -134,12 +134,12 @@ make gc
 
 ## Shortcuts
 
-A unified quick reference across HHKB Studio (`Profile1`, `Fn` = `Fn1` right of Right Shift, `Fn3` = left of Space), `tmux` (prefix `Ctrl+k`), WezTerm, Neovim (`<leader>` = `,`), Pi, and zsh. See [Installation (Windows)](#installation-windows) and [HHKB Studio Cheat Sheet](#hhkb-studio-cheat-sheet) for hardware and OS-specific details.
+A unified quick reference across HHKB Studio (`Profile1`, `Fn` = `Fn1` right of Right Shift, `Left Cmd` = left of Space), `tmux` (prefix `Ctrl+k`), WezTerm, Neovim (`<leader>` = `,`), Pi, and zsh. See [Installation (Windows)](#installation-windows) and [HHKB Studio Cheat Sheet](#hhkb-studio-cheat-sheet) for hardware and OS-specific details.
 
 | Area | Shortcut | Action |
 | --- | --- | --- |
-| HHKB Studio | `Fn3` + `H/J/K/L` | Arrow keys |
-| HHKB Studio | `Fn3` + `Z/X/C/V` | Undo / Cut / Copy / Paste (`Cmd` on macOS, `Ctrl` on Windows) |
+| HHKB Studio | `Left Cmd` + `H/J/K/L` | Arrow keys (Karabiner-Elements on macOS, AutoHotkey on Windows) |
+| HHKB Studio | `Left Cmd` + `Left Alt` + `H/L` | Move by word (`Option` + `←`/`→`) |
 | HHKB Studio | `Right Option` | Activate Aqua Voice |
 | HHKB Studio | `Fn` + `C`, `1`–`4` | Switch profile (`Fn` + `V` check, `Fn` + `X` cancel) |
 | HHKB Studio | `Fn` + `Ctrl` + `1`–`4` / `0` | Switch Bluetooth host / USB (`Fn` + `Q` pair) |
@@ -215,18 +215,19 @@ To reduce exposure to newly published compromised packages, a **3-day minimum re
 
 HHKB's `Fn` (`Fn1`) key is handled internally by the keyboard firmware for layer switching and system shortcuts (`Fn + Ctrl + 1`–`4` for Bluetooth switching, `Fn + C` for profile switching) and does not emit a macOS `Fn` (Globe) key event, so it cannot trigger Aqua Voice directly.
 
-To preserve Bluetooth switching, tmux bindings (`Left Alt` + `h/j/k/l` and thumb `Fn` + `H/J/K/L`), left-hand copy/paste, and Aqua Voice without conflicts, `hardware/hhkb-studio/custom.hks` (`Profile1`, shared by macOS and Windows) uses the following layout:
+To preserve Bluetooth switching, tmux bindings (`Left Alt` + `h/j/k/l`), left-thumb arrow keys, left-hand `Cmd` shortcuts, and Aqua Voice without conflicts, `hardware/hhkb-studio/custom.hks` (`Profile1`, shared by macOS and Windows) uses the following layout:
 
 | Key Position | Assignment (`Profile1`) | Purpose |
 | --- | --- | --- |
 | Left of `A` | `Left Ctrl` | Primary `Ctrl` |
 | Right of Right `Shift` | `Fn1` | Dedicated to HHKB system shortcuts (Bluetooth switching `Fn + Ctrl + 1`–`4`, USB `Fn + Ctrl + 0`, profile switching `Fn + C`). `Z/X/C/V` on this layer are left unassigned |
 | Bottom-left | `Left Alt` | tmux navigation (`M-h/j/k/l`, etc.) |
-| Left of `Space` | `Fn3` | Thumb-accessible layer: `H/J/K/L` arrow movement and `Z/X/C/V` shortcuts (`Cmd+Z/X/C/V`, turned into `Ctrl+Z/X/C/V` on Windows by the AutoHotkey script). Using `Fn3` avoids accidentally triggering `Fn1 + C` profile-switch mode |
+| Left of `Space` | `Left Cmd` | A real `Cmd` that stays held, so shortcuts that need it held (Paco's double `⌘C` to edit) work. `Left Cmd` + `H/J/K/L` become arrow keys through Karabiner-Elements, limited to PFU keyboards (`vendor_id` 1278), so the built-in keyboard keeps `⌘H`/`⌘L`. Use `Right Cmd` for those on the HHKB. Windows turns it into Ctrl/arrows with the AutoHotkey script |
 | Right of `Space` | `Right Cmd` | General `Cmd` shortcuts (`⌘+Tab`, `⌘+Click`, etc.). Windows turns it into `Right Ctrl` with a Scancode Map |
 | Bottom-right (default Right `Alt` position) | `Right Option` | Dedicated Aqua Voice activation key (no conflict with `Left Ctrl`, `Right Cmd`, or the built-in MacBook keyboard) |
 
 - **HHKB Studio Keymap Tool:** Connect via USB and write `hardware/hhkb-studio/custom.hks` to the keyboard (see the [HHKB Studio Cheat Sheet](#hhkb-studio-cheat-sheet)).
+- **Karabiner-Elements:** Installed as a Homebrew cask. `~/.config/karabiner` is a symlink to `home-manager/programs/karabiner/config`. On first launch, allow the driver extension and Input Monitoring in System Settings. An earlier layout used an HHKB `Fn3` layer for the arrows, but a layer key sends `Cmd+C` as a single combo and releases `Cmd` with each key, so held-`Cmd` gestures could not work.
 - **Aqua Voice:** Open **Settings → Keybindings** and assign **Right `Option`** as the activation shortcut. Using a standard HID key instead of OS-level `hidutil`/Karabiner remapping keeps Aqua Voice working consistently across Bluetooth-switched Macs.
 
 ### macOS Menu Bar
@@ -268,7 +269,7 @@ hardware/
     └── custom.hks    Custom settings
 ```
 
-Key names follow the US layout manual (`Control` is left of `A`, `Delete` is at the right end of the Tab row). `Fn` below is `Fn1`, the key right of right `Shift` in Profile1. `Fn3` (left of `Space`) does not trigger these system operations.
+Key names follow the US layout manual (`Control` is left of `A`, `Delete` is at the right end of the Tab row). `Fn` below is `Fn1`, the key right of right `Shift` in Profile1. `Left Cmd` (left of `Space`) does not trigger these system operations.
 
 #### Profiles
 
@@ -365,18 +366,23 @@ Windows uses the same HHKB Studio profile as macOS (Profile1 in `hardware/hhkb-s
 
    AutoHotkey Dash opens after the install. It is only a menu for writing scripts, so close it. The running script shows a green "H" icon in the system tray, whose menu has Reload Script, Suspend Hotkeys, and Exit.
 
-3. **Remap the right Win key to right Ctrl.** Run the following in PowerShell as administrator, then restart Windows. It replaces any existing Scancode Map.
+3. **Remap the right Win key to right Ctrl and disable Win + L.** Run the following in PowerShell as administrator, then restart Windows. It replaces any existing Scancode Map. Win + L is reserved by Windows and cannot be taken over by AutoHotkey, so it is disabled to let left ◇ + `L` work as →. Lock the screen from the Start menu or Ctrl + Alt + Delete instead.
 
    ```powershell
    # Make the right Win key (the right ◇ key, Right Cmd in Profile1) send right Ctrl for every keyboard
    # Layout: 8-byte header, entry count including the terminator, then (new, old) scancode pairs
    $map = [byte[]](0,0,0,0, 0,0,0,0, 2,0,0,0, 0x1D,0xE0,0x5C,0xE0, 0,0,0,0)
    New-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Keyboard Layout' -Name 'Scancode Map' -PropertyType Binary -Value $map -Force
+
+   # Disable Win + L (screen lock) so that left ◇ + L reaches the script
+   $policy = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Policies\System'
+   New-Item -Path $policy -Force | Out-Null
+   New-ItemProperty -Path $policy -Name 'DisableLockWorkstation' -PropertyType DWord -Value 1 -Force
    ```
 
 4. **Keyboard layout.** Set the hardware keyboard layout to English (101/102 keys) under Settings > Time & language > Language & region > Japanese > Language options.
 
-5. **Check.** Right ◇ + `C` / `V` and `Fn3` + `C` / `V` copy and paste, and right ◇ + `L` in a browser moves to the address bar instead of locking the screen.
+5. **Check.** Right ◇ + `C` / `V` and left ◇ + `C` / `V` copy and paste, left ◇ + `H/J/K/L` move the cursor, and right ◇ + `L` in a browser moves to the address bar instead of locking the screen.
 
 #### Key conversion notes
 
@@ -385,12 +391,13 @@ Profile1 sends Mac keys, and Windows converts them as follows (see [Shortcuts](#
 | Key | Arrives on Windows as | Converted by |
 | --- | --- | --- |
 | Right ◇ (`Right Cmd`) | Right Win | The Scancode Map, into right Ctrl. This happens at the OS level, so Command + C/V/Z and the like act as Ctrl + C/V/Z without the script, and Command + L never locks the screen (Win + L) |
-| `Fn3` + `Z/X/C/V` | Left Win + `Z/X/C/V` | The script, into Ctrl + Z/X/C/V |
-| `Fn3` + bottom-left + `H/L` | Alt + ←/→ | The script, into Ctrl + ←/→ (move by word). Alt + ←/→ (browser back/forward) is no longer available |
+| Left ◇ (`Left Cmd`) + `H/J/K/L` | Left Win + `H/J/K/L` | The script, into arrow keys. Win + L would lock the screen, so step 3 disables it |
+| Left ◇ + bottom-left + `H/L` | Left Win + Alt + `H/L` | The script, into Ctrl + ←/→ (move by word) |
+| Left ◇ + `Z/X/C/V/P/E/S/R/T/I/U` | Left Win + the same key | The script, into Ctrl + the same key (otherwise Win + E opens Explorer, Win + R opens Run, and so on) |
 
-The script remaps only right Ctrl combinations for the Command key, so left Ctrl shortcuts such as those in a terminal are untouched. Fn + `Right Option` stays `Right Option` to match macOS, so the keyboard has no Win key on Windows. Use Command + Space for Windows Search.
+The script remaps only right Ctrl combinations for the Command key, so left Ctrl shortcuts such as those in a terminal are untouched. Fn + `Right Option` stays `Right Option` to match macOS, Left ◇ arrives as left Win, so tapping it alone opens the Start menu. Use Command + Space for Windows Search.
 
-If `Fn3` + `C` opens Copilot (Win + C), the script is not running or is out of date (pull and choose Reload Script from the tray icon), or the focused window runs as administrator, which a script started without administrator rights cannot remap.
+If left ◇ + `C` opens Copilot (Win + C), the script is not running or is out of date (pull and choose Reload Script from the tray icon), or the focused window runs as administrator, which a script started without administrator rights cannot remap.
 
 #### Update and uninstall
 
@@ -404,6 +411,9 @@ Remove-Item (Join-Path ([Environment]::GetFolderPath('Startup')) 'mac-keybinding
 
 # Restore the right Win key (as administrator, then restart Windows)
 Remove-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Keyboard Layout' -Name 'Scancode Map'
+
+# Re-enable Win + L
+Remove-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Policies\System' -Name 'DisableLockWorkstation'
 ```
 
 </details>
