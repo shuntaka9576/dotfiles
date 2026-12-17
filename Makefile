@@ -1,4 +1,4 @@
-all: fmt switch mcp
+all: fmt switch mcp paco
 
 init: switch
 
@@ -20,6 +20,9 @@ clean-mcp:
 	rm -f home-manager/programs/agent/mcp/.mcp-general.json
 	rm -f home-manager/programs/agent/mcp/.mcp-code.json
 	rm -f home-manager/programs/opencode/.opencode.jsonc
+
+paco:
+	bun run home-manager/programs/paco/sync-paco.ts
 
 gc:
 	sudo -H nh clean all --keep 3
@@ -92,4 +95,4 @@ clean-stamps:
 
 clean: clean-mcp clean-stamps tools-prune gc
 
-.PHONY: all init update switch mcp clean-mcp gc gc-dry fmt tools tools-install tools-upgrade tools-prune tools-default-packages tools-claude tools-pi clean-stamps clean
+.PHONY: all init update switch mcp clean-mcp paco gc gc-dry fmt tools tools-install tools-upgrade tools-prune tools-default-packages tools-claude tools-pi clean-stamps clean

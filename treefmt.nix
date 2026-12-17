@@ -20,6 +20,7 @@
   settings.global.excludes = [
     "_sources/*"
     "home-manager/programs/nvim/lazy-lock.json"
+    "home-manager/programs/paco/library/**"
   ];
   settings.formatter.shfmt.includes = [
     "*/zshrc"
