@@ -169,7 +169,26 @@
             ]
           }
         ]
-      }
+      },
+      "devices": [
+        {
+          "identifiers": {
+            "is_keyboard": true,
+            "is_pointing_device": true,
+            "vendor_id": 1278,
+            "product_id": 22
+          },
+          "ignore": false
+        },
+        {
+          "identifiers": {
+            "is_keyboard": true,
+            "vendor_id": 1278,
+            "product_id": 22
+          },
+          "ignore": false
+        }
+      ]
     }
   ]
 }
