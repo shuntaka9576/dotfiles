@@ -27,6 +27,8 @@
     "remcohaszing.schemastore",
     "ms-vscode-remote.remote-ssh",
     // lean
-    "leanprover.lean4"
+    "leanprover.lean4",
+    // sqlite
+    "qwtel.sqlite-viewer"
   ]
 }
