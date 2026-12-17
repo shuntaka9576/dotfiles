@@ -8,3 +8,6 @@ home-manager/programs/opencode/.opencode.jsonc
 .stamps/
 home-manager/programs/claude/keybindings.json.bak
 home-manager/programs/karabiner/config/automatic_backups/
+home-manager/programs/paco/library/
+home-manager/programs/paco/.paco-sync-state.json
+home-manager/programs/paco/.paco-unmanaged-backups/
