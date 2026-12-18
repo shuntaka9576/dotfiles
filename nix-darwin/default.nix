@@ -104,6 +104,7 @@
       "chatgpt"
       "claude"
       "cleanshot"
+      "snapzy"
       "alacritty"
       "obsidian"
       "wezterm"
@@ -184,12 +185,11 @@
       show-process-indicators = true;
       persistent-apps = [
         "/System/Library/CoreServices/Finder.app"
-        "/System/Applications/App Store.app"
         "/System/Applications/System Settings.app"
         "/System/Applications/Utilities/Activity Monitor.app"
-        "/Applications/WezTerm.app"
+        "/Applications/Rex.app"
         "/Applications/Google Chrome.app"
-        "/Applications/Codex.app"
+        "/Applications/ChatGPT.app"
       ];
     };
 
