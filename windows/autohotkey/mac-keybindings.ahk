@@ -17,7 +17,7 @@
 >^+Down::Send "^+{End}"
 
 ; --- 左◇+H/J/K/L で矢印 (Mac では Karabiner-Elements で同じ変換をしている) ---
-; Profile1 の左◇は左Win (Mac の Command) を送る。Win+L (画面ロック) は DisableLockWorkstation で無効にしてある前提 (README 参照)。
+; Profile1 の左◇は左Win (Mac の Command) を送る。Win+L (画面ロック) は DisableLockWorkstation、Win+H (音声入力) は DisabledHotkeys で無効にしてある前提 (README 参照)。
 <#h::Send "{Left}"
 <#j::Send "{Down}"
 <#k::Send "{Up}"

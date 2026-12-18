@@ -366,7 +366,7 @@ Windows uses the same HHKB Studio profile as macOS (Profile1 in `hardware/hhkb-s
 
    AutoHotkey Dash opens after the install. It is only a menu for writing scripts, so close it. The running script shows a green "H" icon in the system tray, whose menu has Reload Script, Suspend Hotkeys, and Exit.
 
-3. **Remap the right Win key to right Ctrl and disable Win + L.** Run the following in PowerShell as administrator, then restart Windows. It replaces any existing Scancode Map. Win + L is reserved by Windows and cannot be taken over by AutoHotkey, so it is disabled to let left ◇ + `L` work as →. Lock the screen from the Start menu or Ctrl + Alt + Delete instead.
+3. **Remap the right Win key to right Ctrl and disable Win + L and Win + H.** Run the following in PowerShell as administrator, then restart Windows. It replaces any existing Scancode Map. Win + L (screen lock) and Win + H (voice typing) are handled by Windows before AutoHotkey sees them, so they are disabled to let left ◇ + `L` / `H` work as → / ←. Lock the screen from the Start menu or Ctrl + Alt + Delete instead.
 
    ```powershell
    # Make the right Win key (the right ◇ key, Right Cmd in Profile1) send right Ctrl for every keyboard
@@ -378,6 +378,10 @@ Windows uses the same HHKB Studio profile as macOS (Profile1 in `hardware/hhkb-s
    $policy = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Policies\System'
    New-Item -Path $policy -Force | Out-Null
    New-ItemProperty -Path $policy -Name 'DisableLockWorkstation' -PropertyType DWord -Value 1 -Force
+
+   # Disable Win + H (voice typing) so that left ◇ + H reaches the script (takes effect after Explorer restarts)
+   $advanced = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'
+   New-ItemProperty -Path $advanced -Name 'DisabledHotkeys' -PropertyType String -Value 'H' -Force
    ```
 
 4. **Keyboard layout.** Set the hardware keyboard layout to English (101/102 keys) under Settings > Time & language > Language & region > Japanese > Language options.
@@ -391,7 +395,7 @@ Profile1 sends Mac keys, and Windows converts them as follows (see [Shortcuts](#
 | Key | Arrives on Windows as | Converted by |
 | --- | --- | --- |
 | Right ◇ (`Right Cmd`) | Right Win | The Scancode Map, into right Ctrl. This happens at the OS level, so Command + C/V/Z and the like act as Ctrl + C/V/Z without the script, and Command + L never locks the screen (Win + L) |
-| Left ◇ (`Left Cmd`) + `H/J/K/L` | Left Win + `H/J/K/L` | The script, into arrow keys. Win + L would lock the screen, so step 3 disables it |
+| Left ◇ (`Left Cmd`) + `H/J/K/L` | Left Win + `H/J/K/L` | The script, into arrow keys. Win + L would lock the screen and Win + H would start voice typing, so step 3 disables both |
 | Left ◇ + bottom-left + `H/L` | Left Win + Alt + `H/L` | The script, into Ctrl + ←/→ (move by word) |
 | Left ◇ + `Z/X/C/V/P/E/S/R/T/I/U` | Left Win + the same key | The script, into Ctrl + the same key (otherwise Win + E opens Explorer, Win + R opens Run, and so on) |
 
@@ -414,6 +418,9 @@ Remove-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Keyboard Layou
 
 # Re-enable Win + L
 Remove-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Policies\System' -Name 'DisableLockWorkstation'
+
+# Re-enable Win + H (takes effect after Explorer restarts)
+Remove-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' -Name 'DisabledHotkeys'
 ```
 
 </details>
