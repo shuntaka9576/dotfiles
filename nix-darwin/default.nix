@@ -47,6 +47,11 @@
         force_auto_update = true;
       }
       {
+        name = "babarot/tap";
+        clone_target = "https://github.com/babarot/homebrew-tap";
+        force_auto_update = true;
+      }
+      {
         name = "stablyai/orca";
         clone_target = "https://github.com/stablyai/homebrew-orca";
         force_auto_update = true;
@@ -60,6 +65,7 @@
       "kayac/tap/ecspresso"
       "microsoft/apm/apm"
       "helvesec/rmux/rmux"
+      "babarot/tap/rex-workspaces"
       "docker-credential-helper"
       "postgresql"
       "pstree"
@@ -116,6 +122,7 @@
       "atomicjar/tap/testcontainers-desktop"
       "shuntaka9576/tap/agentoast"
       "stablyai/orca/orca"
+      "rex-app"
       "antigravity"
       "antigravity-ide"
       "etcher"

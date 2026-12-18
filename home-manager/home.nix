@@ -40,6 +40,7 @@
     ./programs/pet/default.nix
     ./programs/pi/default.nix
     ./programs/pnpm/default.nix
+    ./programs/rex/default.nix
     ./programs/rmux/default.nix
     ./programs/stylua/default.nix
     ./programs/tmux/default.nix
