@@ -1301,30 +1301,60 @@ require("lazy").setup({
         disable_when_zoomed = true, -- defaults to false
       })
 
-      vim.api.nvim_set_keymap(
-        "n",
-        "<C-w>j",
-        ":lua require'nvim-tmux-navigation'.NvimTmuxNavigateDown()<CR>",
-        { noremap = true, silent = true }
-      )
-      vim.api.nvim_set_keymap(
-        "n",
-        "<C-w>k",
-        ":lua require'nvim-tmux-navigation'.NvimTmuxNavigateUp()<CR>",
-        { noremap = true, silent = true }
-      )
-      vim.api.nvim_set_keymap(
-        "n",
-        "<C-w>l",
-        ":lua require'nvim-tmux-navigation'.NvimTmuxNavigateRight()<CR>",
-        { noremap = true, silent = true }
-      )
-      vim.api.nvim_set_keymap(
-        "n",
-        "<C-w>h",
-        ":lua require'nvim-tmux-navigation'.NvimTmuxNavigateLeft()<CR>",
-        { noremap = true, silent = true }
-      )
+      local mux_directions = {
+        Left = { wincmd = "h", rex = "left" },
+        Down = { wincmd = "j", rex = "down" },
+        Up = { wincmd = "k", rex = "up" },
+        Right = { wincmd = "l", rex = "right" },
+      }
+
+      local function rex_focus_pane(rex_dir)
+        local block_id = vim.env.REX_BLOCK
+        if not block_id or block_id == "" or vim.fn.executable("rex") ~= 1 then
+          return
+        end
+        vim.system({ "rex", "do", "-b", block_id, "focus_pane_from_vim", "direction=" .. rex_dir }, {}, function(obj)
+          if obj.code ~= 0 then
+            vim.schedule(function()
+              vim.system({ "rex", "focus", rex_dir, "--wrap" })
+            end)
+          end
+        end)
+      end
+
+      local function navigate(direction)
+        if vim.env.TMUX and vim.env.TMUX ~= "" then
+          require("nvim-tmux-navigation")["NvimTmuxNavigate" .. direction]()
+          return
+        end
+
+        local spec = mux_directions[direction]
+        local winnr = vim.fn.winnr()
+        local ok = pcall(vim.cmd, "wincmd " .. spec.wincmd)
+        if not ok then
+          vim.cmd(
+            [[ echohl ErrorMsg | echo 'E11: Invalid in command-line window; <CR> executes, CTRL-C quits' | echohl None ]]
+          )
+          return
+        end
+
+        if winnr == vim.fn.winnr() then
+          rex_focus_pane(spec.rex)
+        end
+      end
+
+      vim.keymap.set("n", "<C-w>h", function()
+        navigate("Left")
+      end, { noremap = true, silent = true })
+      vim.keymap.set("n", "<C-w>j", function()
+        navigate("Down")
+      end, { noremap = true, silent = true })
+      vim.keymap.set("n", "<C-w>k", function()
+        navigate("Up")
+      end, { noremap = true, silent = true })
+      vim.keymap.set("n", "<C-w>l", function()
+        navigate("Right")
+      end, { noremap = true, silent = true })
 
       -- Terminal mode navigation. If the current window is a floating terminal
       -- (e.g. snacks lazygit popup), close the float before navigating so the
@@ -1338,7 +1368,7 @@ require("lazy").setup({
               vim.api.nvim_win_close(0, false)
             end
           end
-          require("nvim-tmux-navigation")["NvimTmuxNavigate" .. direction]()
+          navigate(direction)
         end
       end
       vim.keymap.set("t", "<C-w>h", term_nav("Left"), { noremap = true, silent = true })

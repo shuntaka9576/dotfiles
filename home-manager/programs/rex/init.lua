@@ -56,6 +56,19 @@ local function tokyonight_theme_path()
   return nil, candidates[1]
 end
 
+local function active_window_state(session_id)
+  local view = session_view_attached(session_id)
+  if not view then
+    return nil
+  end
+  for _, w in ipairs(view.windows or {}) do
+    if w.window_id == view.active_window_id then
+      return w
+    end
+  end
+  return nil
+end
+
 -- Vim-aware pane focus (matches tmux-navigator in .tmux.conf)
 rex.action({
   name = "focus_pane_or_vim",
@@ -92,7 +105,40 @@ rex.action({
     if is_interactive_client(ctx) then
       rex.client.queue("pane.focus", { direction = dir })
     else
-      rex.session.focus_direction({ session_id = ctx.session_id, direction = dir })
+      rex.session.focus_direction({ session_id = ctx.session_id, direction = dir, wrap = true })
+    end
+    return { target = "pane", direction = dir }
+  end,
+})
+
+-- Called from Neovim at a window edge to focus the adjacent Rex pane (mirrors nvim-tmux-navigation)
+rex.action({
+  name = "focus_pane_from_vim",
+  title = "Focus Pane (From Vim)",
+  description = "Move focus to an adjacent Rex pane when Vim/Neovim is at a window edge (no-op while zoomed)",
+  category = "Pane",
+  args = { direction = "string" },
+  run = function(ctx, args)
+    local dir = args.direction
+    if not VIM_DIRECTIONS[dir] then
+      error("unknown direction: " .. tostring(dir))
+    end
+    local win = active_window_state(ctx.session_id)
+    if win then
+      if ctx.block_id and win.focused_block_id and win.focused_block_id ~= ctx.block_id then
+        return { target = "unfocused", direction = dir }
+      end
+      if
+        (win.zoomed_block_id ~= nil and win.zoomed_block_id ~= "")
+        or (ctx.block_id and win.tiled_zoomed_block_id == ctx.block_id)
+      then
+        return { target = "zoomed", direction = dir }
+      end
+    end
+    if is_interactive_client(ctx) then
+      rex.client.queue("pane.focus", { direction = dir, wrap = true })
+    else
+      rex.session.focus_direction({ session_id = ctx.session_id, direction = dir, wrap = true })
     end
     return { target = "pane", direction = dir }
   end,
