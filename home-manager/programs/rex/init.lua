@@ -351,8 +351,8 @@ local workspaces = require("rex-workspaces")
 workspaces.setup({
   repos = "ghq list --full-path",
   layout = function(wt)
-    -- Claude Code on top, shell below
-    return rex.layout.vertical(0.67, workspaces.pane(wt, "claude"), workspaces.pane(wt))
+    -- Run dr in the new worktree; keep an interactive shell for its editor
+    return workspaces.pane(wt, "zsh -ic 'dr; exec zsh -i'")
   end,
 })
 rex.bind("cmd+n", "workspaces_open_repo")

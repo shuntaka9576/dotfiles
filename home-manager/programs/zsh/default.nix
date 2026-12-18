@@ -115,6 +115,45 @@ in
     };
     initContent = ''
       ${builtins.readFile ./.zshrc}
+
+      dr() {
+        if [[ -z "''${REX_BLOCK:-}" ]]; then
+          print -u2 'dr: run this command inside a Rex terminal'
+          return 1
+        fi
+
+        local agent_choice agent_cmd dir toplevel repo window_name split_result first_agent
+        print -n "agent [c]laude / code[x] / [o]pencode / [p]i / [a]gy (default: c): "
+        read -r agent_choice || return 1
+        case "$agent_choice" in
+          x|codex) agent_cmd=co ;;
+          o|opencode) agent_cmd=o ;;
+          p|pi) agent_cmd=pi ;;
+          a|agy) agent_cmd=a ;;
+          *) agent_cmd=c ;;
+        esac
+
+        dir=''${PWD:t}
+        if toplevel=$(git rev-parse --show-toplevel 2>/dev/null); then
+          repo=''${toplevel:h:t}
+          if [[ "$dir" != "$repo" ]]; then
+            dir="''${repo[1,3]}-''${dir#wip-}"
+          fi
+        fi
+        window_name=''${dir[1,15]}
+
+        rex window rename -- "$window_name" || return 1
+        rex split -b "$REX_BLOCK" --split=below --ratio=10 --cwd "$PWD" --focus=false >/dev/null || return 1
+        split_result=$(rex split -b "$REX_BLOCK" --split=right --ratio=50 --cwd "$PWD" \
+          --focus=false --keep-open --shell=none --json -- zsh -ic "$agent_cmd") || return 1
+        first_agent=$(jq -er '.block_ids[0] | strings | select(length > 0)' <<< "$split_result") || return 1
+        rex split -b "$first_agent" --split=right --ratio=50 --cwd "$PWD" \
+          --focus=false --keep-open --shell=none -- zsh -ic "$agent_cmd" >/dev/null || return 1
+
+        rex send -b "$REX_BLOCK" "nvim +'autocmd VimEnter * ++once NvimTreeToggle'" || return 1
+        rex send-key -b "$REX_BLOCK" enter || return 1
+        rex focus -- "$first_agent"
+      }
     '';
   };
 }
