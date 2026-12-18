@@ -672,7 +672,12 @@ function syncCollection(
       continue
     }
 
-    const rev = resolveActiveRev(item.payloadWithoutRev, item.explicitRev, existingEntries, prevState)
+    const rev = resolveActiveRev(
+      item.payloadWithoutRev,
+      item.explicitRev,
+      existingEntries,
+      prevState,
+    )
     const finalJson = canonicalJson({ ...item.payloadWithoutRev, rev })
     validateGeneratedJson(finalJson, item.id, rev)
 
@@ -819,8 +824,7 @@ export function syncPaco(options: SyncOptions): SyncResult {
   const foldersDir = resolve(libraryDir, "folders")
   const snippetsDir = resolve(libraryDir, "snippets")
   const manifestPath = resolve(libraryDir, "paco-library.json")
-  const timestamp =
-    options.timestamp ?? new Date().toISOString().replace(/[:.]/g, "-")
+  const timestamp = options.timestamp ?? new Date().toISOString().replace(/[:.]/g, "-")
   const backupRunDir = resolve(options.backupDir, timestamp)
 
   const { folders, snippets } = parseSource(options.sourcePath)

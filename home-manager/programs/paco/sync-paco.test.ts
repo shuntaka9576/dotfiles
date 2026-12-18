@@ -222,9 +222,9 @@ describe("syncPaco isolated fixture lifecycle", () => {
     expect(preview.hasChanges).toBe(true)
     expect(preview.stats.updated).toBe(1)
     expect(preview.stats.removed).toBe(1)
-    expect(preview.actions.some((a) => a.kind === "remove-stale" && a.id === "article-review")).toBe(
-      true,
-    )
+    expect(
+      preview.actions.some((a) => a.kind === "remove-stale" && a.id === "article-review"),
+    ).toBe(true)
 
     const applied = syncPaco({ ...fixture, silent: true })
     expect(applied.stats.updated).toBe(1)
