@@ -382,5 +382,91 @@ rex.bind("alt+shift+j", "pane.resize", { direction = "down", amount = 10 })
 rex.bind("alt+shift+k", "pane.resize", { direction = "up", amount = 10 })
 rex.bind("alt+shift+l", "pane.resize", { direction = "right", amount = 10 })
 
--- Match tmux C-f file picker with Rex's built-in Insert Path browser
-rex.bind("ctrl+f", "pane.insert_path")
+rex.action({
+  name = "pick_file",
+  title = "Insert File Paths…",
+  description = "Pick paths with fzf and insert them into the originating terminal",
+  category = "Pane",
+  run = function(ctx)
+    if not ctx.session_id or not ctx.block_id then
+      return
+    end
+    local target = { session_id = ctx.session_id, block_id = ctx.block_id }
+    local info, err = rex.session.describe_block(target)
+    if not info then
+      error(err)
+    end
+    local block = info.block
+    if block.creator_name ~= "com.superlogical.terminal" or not block.window_id then
+      return
+    end
+    local server, server_err = rex.call("server.status", {})
+    if not server then
+      error(server_err)
+    end
+    if not server.host_id or server.host_id ~= block.host_id then
+      error("The file picker requires a terminal on the Rex server's host")
+    end
+    local endpoint
+    for _, listener in ipairs(server.listeners or {}) do
+      if listener.transport == "unix" then
+        endpoint = listener.endpoint
+        break
+      end
+    end
+    if not endpoint then
+      error("The file picker requires a local Rex Unix socket")
+    end
+
+    local process, process_err = rex.block.call("com.superlogical.terminal", "process", target)
+    if not process then
+      error(process_err)
+    end
+    local foreground = process.foreground
+    if not foreground or not foreground.cwd or foreground.cwd:sub(1, 1) ~= "/" then
+      error("The terminal's working directory is unavailable")
+    end
+    local agents = { claude = true, codex = true, gemini = true }
+    local function is_agent(proc)
+      for _, field in ipairs({ "name", "argv0", "script", "invoked_path" }) do
+        local name = (proc[field] or ""):match("([^/]+)$")
+        if agents[name] then
+          return true
+        end
+      end
+      return false
+    end
+    local at_prefix = is_agent(foreground)
+    for _, ancestor in ipairs(process.ancestors or {}) do
+      at_prefix = at_prefix or is_agent(ancestor)
+    end
+
+    local layer, layer_err = rex.session.new_layer({
+      session_id = ctx.session_id,
+      window_id = block.window_id,
+      bounds = { 0.05, 0.05, 0.9, 0.9 },
+      focus = true,
+      layout = rex.layout.block({
+        flavor = "com.superlogical.terminal.shell",
+        label = "File Picker",
+        options = {
+          cwd = foreground.cwd,
+          command = {
+            "rex-file-picker",
+            endpoint,
+            ctx.session_id,
+            ctx.block_id,
+            foreground.cwd,
+            tostring(foreground.pid),
+            at_prefix and "mention" or "shell",
+          },
+        },
+      }),
+    })
+    if not layer then
+      error(layer_err)
+    end
+    return layer
+  end,
+})
+rex.bind("ctrl+f", "pick_file")
