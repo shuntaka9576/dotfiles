@@ -24,6 +24,18 @@ clean-mcp:
 paco:
 	bun run home-manager/programs/paco/sync-paco.ts
 
+rex-capture:
+	python3 home-manager/programs/rex/settings-sync.py capture
+
+rex-apply:
+	python3 home-manager/programs/rex/settings-sync.py apply
+
+rex-diff:
+	python3 home-manager/programs/rex/settings-sync.py diff
+
+rex-test:
+	python3 -B -m unittest -v home-manager/programs/rex/test_settings_sync.py
+
 gc:
 	sudo -H nh clean all --keep 3
 
@@ -95,4 +107,4 @@ clean-stamps:
 
 clean: clean-mcp clean-stamps tools-prune gc
 
-.PHONY: all init update switch mcp clean-mcp paco gc gc-dry fmt tools tools-install tools-upgrade tools-prune tools-default-packages tools-claude tools-pi clean-stamps clean
+.PHONY: all init update switch mcp clean-mcp paco rex-capture rex-apply rex-diff rex-test gc gc-dry fmt tools tools-install tools-upgrade tools-prune tools-default-packages tools-claude tools-pi clean-stamps clean

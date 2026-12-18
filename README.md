@@ -106,6 +106,14 @@ Authenticate if needed:
 elan default stable
 ```
 
+9. **Rex GUI Settings** (optional)
+
+Quit Rex (`Cmd+Q`) if it is running, then apply the tracked GUI preferences snapshot:
+
+```bash
+make rex-apply
+```
+
 ### Manual Application Installation
 
 - Happy Hacking Keyboard.app
@@ -130,6 +138,15 @@ Clean up old Nix generations and free up disk space
 
 ```bash
 make gc
+```
+
+Sync Rex GUI preferences (`com.superlogical.rex`) without hand-editing Nix defaults
+
+```bash
+make rex-capture  # capture current Rex GUI settings into gui-settings.plist
+make rex-diff     # compare live Rex GUI settings with gui-settings.plist
+make rex-apply    # apply gui-settings.plist (quit Rex first)
+make rex-test     # run isolated settings-sync tests
 ```
 
 ## Shortcuts
@@ -252,6 +269,22 @@ defaults read <bundle-id> | grep "NSStatusItem Preferred Position"
 - Only apps that persist their position (i.e., the key appears after a `⌘`-drag) can be ordered this way.
 
 **Visibility:** on macOS 26, the per-app toggles are stored in the protected `~/Library/Group Containers/group.com.apple.secure-control-center-preferences` container, which cannot be read or written from the shell. They persist across reboots but must be set again by hand on a new Mac.
+
+### Rex GUI Settings
+
+Rex's scriptable config (`home-manager/programs/rex/init.lua`) and theme source (`home-manager/programs/rex/tokyonight_night`) are symlinked via Home Manager, while GUI settings and imported custom themes live in `com.superlogical.rex` UserDefaults. Rather than hardcoding GUI preferences in `nix-darwin` and updating them manually after each GUI change, `home-manager/programs/rex/settings-sync.py` captures and applies an allowlisted snapshot at `home-manager/programs/rex/gui-settings.plist`:
+
+- **Capture after GUI changes:** `make rex-capture` reads `com.superlogical.rex` via `defaults export` and updates `gui-settings.plist` atomically (backing up the previous snapshot if changed). Safe to run while Rex is running, though ensure recent GUI edits are settled.
+- **Inspect drift:** `make rex-diff` (or `python3 home-manager/programs/rex/settings-sync.py apply --dry-run`) shows planned additions, updates, and deletions without modifying preferences.
+- **Apply on another Mac:** quit Rex (`Cmd+Q`), run `make rex-apply`, then relaunch Rex. `apply` refuses to run while Rex is open so `cfprefsd` and the app do not overwrite applied changes, and it is intentionally excluded from `make` (`all`).
+- **Backups & rollback:** before changing `gui-settings.plist` or `com.superlogical.rex`, a `0600` backup snapshot is saved under `~/Library/Application Support/RexSettingsSync` (`0700`). To restore a pre-apply backup, quit Rex and run:
+
+  ```bash
+  python3 home-manager/programs/rex/settings-sync.py apply "$HOME/Library/Application Support/RexSettingsSync/<backup>.plist"
+  ```
+
+- **Curated scope & safety:** only explicitly curated portable GUI keys in `MANAGED_KEYS` (appearance, interface/icon/tab/pane styles, activity grouping, launch keyboard layout, and `Workspace.customThemes`) are captured or touched. Connection targets (`RexSync.*`), server/tailnet/CORS settings (`rex.*`), path/activity/session history (`InsertPath.recentPaths.v2`, `Workspace.lastFocusedSession`, `Workspace.programActivitySeen`), window frames (`NS*`), updater state (`SU*`), and one-time onboarding/prompt/migration flags are excluded and preserved untouched on apply. If a new GUI key appears in UserDefaults after changing a setting in Rex, `capture` reports it as unclassified for review instead of capturing it automatically.
+- **Testing:** `make rex-test` runs isolated tests against temporary plist files and never modifies live Rex settings.
 
 ## Appendix
 
