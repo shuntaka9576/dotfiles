@@ -470,3 +470,7 @@ rex.action({
   end,
 })
 rex.bind("ctrl+f", "pick_file")
+-- Match WezTerm font-size shortcuts.
+rex.bind("ctrl+=", "client.font.increase")
+rex.bind("ctrl+-", "client.font.decrease")
+rex.bind("ctrl+0", "client.font.reset")

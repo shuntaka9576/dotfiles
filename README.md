@@ -176,6 +176,21 @@ A unified quick reference across HHKB Studio (`Profile1`, `Fn` = `Fn1` right of 
 | WezTerm | `Ctrl+=` / `Ctrl+-` / `Ctrl+0` | Increase / Decrease / Reset font size |
 | WezTerm | `Cmd+Ctrl+f` | Toggle fullscreen |
 | WezTerm | `Shift+Enter` | Insert newline (`\n`) |
+| Rex | `Ctrl+s` then `Ctrl+s` / `Ctrl+k` then `Ctrl+k` | Send literal prefix key |
+| Rex | `Ctrl+s` then `v` / `s` | Split pane right / down |
+| Rex | `Ctrl+s` or `Ctrl+k` then `x` / `z` / `[` | Close / zoom pane / enter copy mode |
+| Rex | `Ctrl+s` or `Ctrl+k` then `h/j/k/l` | Focus pane (Neovim-aware) |
+| Rex | `Ctrl+s` then `Shift+h/j/k/l` | Resize pane |
+| Rex | `Ctrl+s` then `n` / `p` | Next / previous tab |
+| Rex | `Cmd+n` / `Ctrl+Cmd+n` | Open repo workspace / open workspace |
+| Rex | `Alt+t` / `Alt+s` / `Alt+w` | Pane / session / tab picker |
+| Rex | `Alt+n` / `Alt+h` / `Alt+l` / `Alt+r` / `Alt+i` | New / previous / next / rename / close tab |
+| Rex | `Alt+Shift+s` / `Alt+Shift+n` | Sort tabs / new named session |
+| Rex | `Alt+j` / `Alt+k` | Next / previous session |
+| Rex | `Alt+/` / `Alt+-` | Split pane right / down |
+| Rex | `Alt+Shift+h/j/k/l` | Resize pane by 10 |
+| Rex | `Ctrl+f` | File picker |
+| Rex | `Ctrl+=` / `Ctrl+-` / `Ctrl+0` | Increase / decrease / reset font size |
 | Neovim | `,` / `,?` | Keymap help popup / Buffer-local keymaps (`which-key.nvim`) |
 | Neovim | `jj` (Insert) | Exit insert mode (`<Esc>`) |
 | Neovim | `<Space><Space>` | Clear search highlight |
@@ -273,6 +288,29 @@ defaults read <bundle-id> | grep "NSStatusItem Preferred Position"
 ### Rex GUI Settings
 
 Rex's scriptable config (`home-manager/programs/rex/init.lua`) and theme source (`home-manager/programs/rex/tokyonight_night`) are symlinked via Home Manager, while GUI settings and imported custom themes live in `com.superlogical.rex` UserDefaults. Rather than hardcoding GUI preferences in `nix-darwin` and updating them manually after each GUI change, `home-manager/programs/rex/settings-sync.py` captures and applies an allowlisted snapshot at `home-manager/programs/rex/gui-settings.plist`:
+
+The table records the current snapshot, not a claim that every value differs from Rex's defaults. Defaults not verified in the GUI are marked "unverified". Keys are prefixed with `Workspace.`.
+
+| Key | Snapshot value | Default / GUI location |
+| --- | --- | --- |
+| `activityGrouping` | `priority` | unverified |
+| `appearance` | `dark` | unverified; Interface → Color scheme |
+| `customThemes` | custom theme data (`tokyonight_night`) | unverified; Themes |
+| `darkThemeID` | `custom-826C165A-E925-4D36-9C6B-0C885B3F0375` | Merino Dark (Default); Themes → Dark Mode |
+| `inactivePaneContentOpacity` | approx. `0.86` (86%) | unverified; Interface → Customize panes → Inactive Panes → Content opacity |
+| `inactivePaneSurfaceOpacity` | approx. `0.84` (84%) | unverified; Interface → Customize panes → Inactive Panes → Surface opacity |
+| `interfaceStyle` | `blendTheme` | unverified |
+| `launchKeyboardLayoutID` | `com.apple.keylayout.ABC` | unverified |
+| `lightThemeID` | `merino-light` | Merino Light (Default); Themes → Light Mode |
+| `paneHeaderVisibility` | `never` (Hidden) | unverified; Interface → Pane header behavior |
+| `shellIconTheme` | `themedAlt` | unverified |
+| `showsPaneHeaders` | `false` | unverified |
+| `tabIconTintMode` | `off` | unverified |
+| `tabsFillAvailableSpace` | `true` | unverified |
+| `terminalFontPointSize` | `12.0` | unverified; Terminal → Font size |
+| `terminalImproveTextContrast` | `false` (OFF) | unverified; Terminal → Colors → Improve text contrast (was ON before this change) |
+
+Verification: after setting both inactive-pane opacities to 100% in the GUI, `make rex-apply` with Rex closed restored them to 70% on relaunch. In a separate test, changing Font size to 21.5 in the GUI and applying the then-22-point snapshot with Rex closed restored it to 22 on relaunch. Contrast OFF was already set and remained unchanged. After the test, Font size was later set to 21.0 and captured at the time; the snapshot now specifies 12.0. The inactive-pane opacities were later set to 86% (content) and 84% (surface) and captured.
 
 - **Capture after GUI changes:** `make rex-capture` reads `com.superlogical.rex` via `defaults export` and updates `gui-settings.plist` atomically (backing up the previous snapshot if changed). Safe to run while Rex is running, though ensure recent GUI edits are settled.
 - **Inspect drift:** `make rex-diff` (or `python3 home-manager/programs/rex/settings-sync.py apply --dry-run`) shows planned additions, updates, and deletions without modifying preferences.

@@ -57,6 +57,8 @@ class RexSettingsSyncTests(unittest.TestCase):
             "Workspace.appearance": "dark",
             "Workspace.customThemes": b'[{"id":"custom-1","name":"tokyonight_night"}]',
             "Workspace.darkThemeID": "custom-1",
+            "Workspace.inactivePaneContentOpacity": 0.7,
+            "Workspace.inactivePaneSurfaceOpacity": 0.7,
             "Workspace.interfaceStyle": "blendTheme",
             "Workspace.launchKeyboardLayoutID": "com.apple.keylayout.ABC",
             "Workspace.lightThemeID": "merino-light",
@@ -65,6 +67,8 @@ class RexSettingsSyncTests(unittest.TestCase):
             "Workspace.showsPaneHeaders": False,
             "Workspace.tabIconTintMode": "off",
             "Workspace.tabsFillAvailableSpace": True,
+            "Workspace.terminalFontPointSize": 22.0,
+            "Workspace.terminalImproveTextContrast": False,
         }
 
     def _sample_unmanaged(self) -> dict:
@@ -154,6 +158,7 @@ class RexSettingsSyncTests(unittest.TestCase):
             {
                 "Workspace.tabsFillAvailableSpace": 1,
                 "Workspace.showsPaneHeaders": 0,
+                "Workspace.terminalImproveTextContrast": True,
                 "RexSync.servers": b"keep-intact",
             },
         )
@@ -162,6 +167,7 @@ class RexSettingsSyncTests(unittest.TestCase):
             "values": {
                 "Workspace.tabsFillAvailableSpace": True,
                 "Workspace.showsPaneHeaders": False,
+                "Workspace.terminalImproveTextContrast": False,
             },
             "absent": [],
         }
@@ -174,13 +180,73 @@ class RexSettingsSyncTests(unittest.TestCase):
                 backup_dir=self.backup_dir,
             )
 
-        self.assertEqual(result["written"], 2)
+        self.assertEqual(result["written"], 3)
         after = sync.read_domain(self.target_plist)
         self.assertIs(type(after["Workspace.tabsFillAvailableSpace"]), bool)
         self.assertIs(after["Workspace.tabsFillAvailableSpace"], True)
         self.assertIs(type(after["Workspace.showsPaneHeaders"]), bool)
         self.assertIs(after["Workspace.showsPaneHeaders"], False)
+        self.assertIs(after["Workspace.terminalImproveTextContrast"], False)
         self.assertEqual(after["RexSync.servers"], b"keep-intact")
+
+    def test_apply_preserves_float_types_for_pane_opacity_and_font_size(self) -> None:
+        self._seed_plist(
+            self.target_plist,
+            {
+                "Workspace.inactivePaneContentOpacity": 1.0,
+                "Workspace.inactivePaneSurfaceOpacity": 1.0,
+                "Workspace.terminalFontPointSize": 22,  # int instead of float
+                "RexSync.servers": b"keep-intact",
+            },
+        )
+        snapshot = {
+            "version": 1,
+            "values": {
+                "Workspace.inactivePaneContentOpacity": 0.7,
+                "Workspace.inactivePaneSurfaceOpacity": 0.7,
+                "Workspace.terminalFontPointSize": 22.0,
+            },
+            "absent": [],
+        }
+        self.snapshot_path.write_bytes(sync.serialize_snapshot(snapshot))
+
+        with redirect_stdout(io.StringIO()):
+            result = sync.apply(
+                self.snapshot_path,
+                domain=self.target_plist,
+                backup_dir=self.backup_dir,
+            )
+
+        self.assertEqual(result["written"], 3)
+        after = sync.read_domain(self.target_plist)
+        self.assertIs(type(after["Workspace.inactivePaneContentOpacity"]), float)
+        self.assertEqual(after["Workspace.inactivePaneContentOpacity"], 0.7)
+        self.assertIs(type(after["Workspace.inactivePaneSurfaceOpacity"]), float)
+        self.assertEqual(after["Workspace.inactivePaneSurfaceOpacity"], 0.7)
+        self.assertIs(type(after["Workspace.terminalFontPointSize"]), float)
+        self.assertEqual(after["Workspace.terminalFontPointSize"], 22.0)
+        self.assertEqual(after["RexSync.servers"], b"keep-intact")
+
+    def test_repo_snapshot_is_valid_canonical_and_has_expected_float_keys(
+        self,
+    ) -> None:
+        raw = sync.DEFAULT_SNAPSHOT.read_bytes()
+        values, absent = sync.parse_and_validate_snapshot(raw)
+        self.assertEqual(set(values) | set(absent), sync.MANAGED_KEYS)
+        canonical = sync.serialize_snapshot(
+            {"version": sync.SNAPSHOT_VERSION, "values": values, "absent": absent}
+        )
+        self.assertEqual(raw, canonical)
+        self.assertIs(type(values["Workspace.inactivePaneContentOpacity"]), float)
+        self.assertAlmostEqual(
+            values["Workspace.inactivePaneContentOpacity"], 0.86, places=2
+        )
+        self.assertIs(type(values["Workspace.inactivePaneSurfaceOpacity"]), float)
+        self.assertAlmostEqual(
+            values["Workspace.inactivePaneSurfaceOpacity"], 0.84, places=2
+        )
+        self.assertIs(type(values["Workspace.terminalFontPointSize"]), float)
+        self.assertEqual(values["Workspace.terminalFontPointSize"], 12.0)
 
     def test_apply_to_fresh_nonexistent_domain(self) -> None:
         managed = self._sample_managed()

@@ -36,6 +36,8 @@ MANAGED_KEYS: frozenset[str] = frozenset(
         "Workspace.appearance",
         "Workspace.customThemes",
         "Workspace.darkThemeID",
+        "Workspace.inactivePaneContentOpacity",
+        "Workspace.inactivePaneSurfaceOpacity",
         "Workspace.interfaceStyle",
         "Workspace.launchKeyboardLayoutID",
         "Workspace.lightThemeID",
@@ -44,6 +46,8 @@ MANAGED_KEYS: frozenset[str] = frozenset(
         "Workspace.showsPaneHeaders",
         "Workspace.tabIconTintMode",
         "Workspace.tabsFillAvailableSpace",
+        "Workspace.terminalFontPointSize",
+        "Workspace.terminalImproveTextContrast",
     }
 )
 

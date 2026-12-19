@@ -614,6 +614,10 @@
 		</data>
 		<key>Workspace.darkThemeID</key>
 		<string>custom-826C165A-E925-4D36-9C6B-0C885B3F0375</string>
+		<key>Workspace.inactivePaneContentOpacity</key>
+		<real>0.8573533002068014</real>
+		<key>Workspace.inactivePaneSurfaceOpacity</key>
+		<real>0.8415036668964461</real>
 		<key>Workspace.interfaceStyle</key>
 		<string>blendTheme</string>
 		<key>Workspace.launchKeyboardLayoutID</key>
@@ -630,6 +634,10 @@
 		<string>off</string>
 		<key>Workspace.tabsFillAvailableSpace</key>
 		<true/>
+		<key>Workspace.terminalFontPointSize</key>
+		<real>12.0</real>
+		<key>Workspace.terminalImproveTextContrast</key>
+		<false/>
 	</dict>
 	<key>version</key>
 	<integer>1</integer>
