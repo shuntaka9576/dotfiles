@@ -123,7 +123,7 @@ in
           return 1
         fi
 
-        local agent_choice agent_cmd dir toplevel repo window_name split_result first_agent
+        local agent_choice agent_cmd dir toplevel repo window_name split_result first_agent second_agent
         print -n "agent [c]laude / code[x] / [o]pencode / [p]i / [a]gy (default: c): "
         read -r agent_choice || return 1
         case "$agent_choice" in
@@ -146,10 +146,15 @@ in
         rex window rename -- "$window_name" || return 1
         rex split -b "$REX_BLOCK" --split=below --ratio=10 --cwd "$PWD" --focus=false >/dev/null || return 1
         split_result=$(rex split -b "$REX_BLOCK" --split=right --ratio=50 --cwd "$PWD" \
-          --focus=false --keep-open --shell=none --json -- zsh -ic "$agent_cmd") || return 1
+          --focus=false --keep-open --json) || return 1
         first_agent=$(jq -er '.block_ids[0] | strings | select(length > 0)' <<< "$split_result") || return 1
-        rex split -b "$first_agent" --split=right --ratio=50 --cwd "$PWD" \
-          --focus=false --keep-open --shell=none -- zsh -ic "$agent_cmd" >/dev/null || return 1
+        split_result=$(rex split -b "$first_agent" --split=right --ratio=50 --cwd "$PWD" \
+          --focus=false --keep-open --json) || return 1
+        second_agent=$(jq -er '.block_ids[0] | strings | select(length > 0)' <<< "$split_result") || return 1
+        rex send -b "$first_agent" "$agent_cmd" || return 1
+        rex send-key -b "$first_agent" enter || return 1
+        rex send -b "$second_agent" "$agent_cmd" || return 1
+        rex send-key -b "$second_agent" enter || return 1
 
         rex send -b "$REX_BLOCK" "nvim +'autocmd VimEnter * ++once NvimTreeToggle'" || return 1
         rex send-key -b "$REX_BLOCK" enter || return 1

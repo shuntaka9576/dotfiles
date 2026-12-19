@@ -630,14 +630,22 @@
 		<string>themedAlt</string>
 		<key>Workspace.showsPaneHeaders</key>
 		<false/>
+		<key>Workspace.tabBarEdge</key>
+		<string>top</string>
+		<key>Workspace.tabIconCount</key>
+		<integer>0</integer>
 		<key>Workspace.tabIconTintMode</key>
 		<string>off</string>
+		<key>Workspace.tabStyle</key>
+		<string>horizontal</string>
 		<key>Workspace.tabsFillAvailableSpace</key>
-		<true/>
+		<false/>
 		<key>Workspace.terminalFontPointSize</key>
 		<real>12.0</real>
 		<key>Workspace.terminalImproveTextContrast</key>
 		<false/>
+		<key>Workspace.toolbarBehavior</key>
+		<string>alwaysShow</string>
 	</dict>
 	<key>version</key>
 	<integer>1</integer>

@@ -44,10 +44,14 @@ MANAGED_KEYS: frozenset[str] = frozenset(
         "Workspace.paneHeaderVisibility",
         "Workspace.shellIconTheme",
         "Workspace.showsPaneHeaders",
+        "Workspace.tabBarEdge",
+        "Workspace.tabIconCount",
         "Workspace.tabIconTintMode",
+        "Workspace.tabStyle",
         "Workspace.tabsFillAvailableSpace",
         "Workspace.terminalFontPointSize",
         "Workspace.terminalImproveTextContrast",
+        "Workspace.toolbarBehavior",
     }
 )
 

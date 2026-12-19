@@ -65,10 +65,14 @@ class RexSettingsSyncTests(unittest.TestCase):
             "Workspace.paneHeaderVisibility": "never",
             "Workspace.shellIconTheme": "themedAlt",
             "Workspace.showsPaneHeaders": False,
+            "Workspace.tabBarEdge": "top",
+            "Workspace.tabIconCount": 0,
             "Workspace.tabIconTintMode": "off",
+            "Workspace.tabStyle": "horizontal",
             "Workspace.tabsFillAvailableSpace": True,
             "Workspace.terminalFontPointSize": 22.0,
             "Workspace.terminalImproveTextContrast": False,
+            "Workspace.toolbarBehavior": "alwaysShow",
         }
 
     def _sample_unmanaged(self) -> dict:
