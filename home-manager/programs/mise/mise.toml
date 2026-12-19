@@ -14,7 +14,7 @@ go = "1.27.5"
 bun = "1.4.5"
 yarn = "4.19.0"
 gcloud = "559.0.0"
-"aqua:google-antigravity/antigravity-cli" = "1.5.31"
+"aqua:google-antigravity/antigravity-cli" = "1.5.32"
 
 # Global NPM packages (installed via bun backend)
 "npm:jwt-cli" = "2.0.0"
