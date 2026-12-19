@@ -32,6 +32,7 @@ in
       me = "memo e";
       mn = "cd ~/repos/github.com/shuntaka9576/memo && memo new";
       tka = "tmux kill-server";
+      rks = "rex server stop --discard";
       "..." = "cd ../..";
       ecs = "ecspresso";
       k = "kubectl";
@@ -153,6 +154,16 @@ in
         rex send -b "$REX_BLOCK" "nvim +'autocmd VimEnter * ++once NvimTreeToggle'" || return 1
         rex send-key -b "$REX_BLOCK" enter || return 1
         rex focus -- "$first_agent"
+      }
+
+      rka() {
+        local output
+        output=$(rex --autostart=false "$@" ls -q) || return $?
+        local -a ids=(''${(f)output})
+        if (( ''${#ids[@]} == 0 )); then
+          return 0
+        fi
+        rex --autostart=false "$@" kill "''${ids[@]}"
       }
     '';
   };
