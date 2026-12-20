@@ -159,6 +159,8 @@ vim.api.nvim_command("set number")
 vim.api.nvim_command("set list")
 -- control characters setting char
 vim.api.nvim_command("set listchars=tab:»-,extends:»,precedes:«,nbsp:%,eol:↲,trail:~")
+-- hide end-of-buffer markers
+vim.opt.fillchars:append({ eob = " " })
 -- display vertical and horizontal cursors
 vim.api.nvim_command("set cursorline")
 vim.api.nvim_command("set cursorcolumn")
