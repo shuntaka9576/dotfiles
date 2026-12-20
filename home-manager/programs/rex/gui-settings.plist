@@ -10,6 +10,8 @@
 		<string>priority</string>
 		<key>Workspace.appearance</key>
 		<string>dark</string>
+		<key>Workspace.balancesSplitsOnCreation</key>
+		<false/>
 		<key>Workspace.customThemes</key>
 		<data>
 		W3sibmFtZSI6InRva3lvbmlnaHRfbmlnaHQiLCJjcmVhdGVkQXQiOjgxOTMw

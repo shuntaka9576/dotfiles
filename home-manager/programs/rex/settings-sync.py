@@ -34,6 +34,7 @@ MANAGED_KEYS: frozenset[str] = frozenset(
     {
         "Workspace.activityGrouping",
         "Workspace.appearance",
+        "Workspace.balancesSplitsOnCreation",
         "Workspace.customThemes",
         "Workspace.darkThemeID",
         "Workspace.inactivePaneContentOpacity",

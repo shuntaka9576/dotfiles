@@ -55,6 +55,7 @@ class RexSettingsSyncTests(unittest.TestCase):
         return {
             "Workspace.activityGrouping": "priority",
             "Workspace.appearance": "dark",
+            "Workspace.balancesSplitsOnCreation": False,
             "Workspace.customThemes": b'[{"id":"custom-1","name":"tokyonight_night"}]',
             "Workspace.darkThemeID": "custom-1",
             "Workspace.inactivePaneContentOpacity": 0.7,
