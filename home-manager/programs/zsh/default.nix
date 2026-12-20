@@ -144,7 +144,7 @@ in
         window_name=''${dir[1,15]}
 
         rex window rename -- "$window_name" || return 1
-        rex split -b "$REX_BLOCK" --split=below --ratio=10 --cwd "$PWD" --focus=false >/dev/null || return 1
+        rex split -b "$REX_BLOCK" --split=below --ratio=5 --cwd "$PWD" --focus=false >/dev/null || return 1
         split_result=$(rex split -b "$REX_BLOCK" --split=right --ratio=50 --cwd "$PWD" \
           --focus=false --keep-open --json) || return 1
         first_agent=$(jq -er '.block_ids[0] | strings | select(length > 0)' <<< "$split_result") || return 1
