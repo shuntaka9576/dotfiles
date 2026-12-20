@@ -139,8 +139,12 @@ function toToml(obj: Record<string, unknown>, prefix = ""): string {
 }
 
 function toTomlValue(value: unknown): string {
-  if (typeof value === "string") return `"${value.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`
-  if (typeof value === "number" || typeof value === "boolean") return String(value)
+  if (typeof value === "string") {
+    return `"${value.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`
+  }
+  if (typeof value === "number" || typeof value === "boolean") {
+    return String(value)
+  }
   if (Array.isArray(value)) return `[${value.map(toTomlValue).join(", ")}]`
   return String(value)
 }
@@ -191,7 +195,9 @@ function parseSimpleToml(text: string): Record<string, unknown> {
 
     const kvMatch = trimmed.match(/^([^=]+?)\s*=\s*(.+)$/)
     if (kvMatch) {
-      const key = kvMatch[1].trim()
+      const key = kvMatch[1].trim().startsWith('"')
+        ? (parseTomlValue(kvMatch[1].trim()) as string)
+        : kvMatch[1].trim()
       let rawValue = kvMatch[2].trim()
 
       // 複数行配列の結合: [ で始まるが ] で終わらない場合、後続行を結合
@@ -227,8 +233,9 @@ function parseTomlValue(raw: string): unknown {
   if (raw === "false") return false
   if (/^-?\d+$/.test(raw)) return parseInt(raw, 10)
   if (/^-?\d+\.\d+$/.test(raw)) return parseFloat(raw)
-  if (raw.startsWith('"') && raw.endsWith('"'))
+  if (raw.startsWith('"') && raw.endsWith('"')) {
     return raw.slice(1, -1).replace(/\\"/g, '"').replace(/\\\\/g, "\\")
+  }
   if (raw.startsWith("[") && raw.endsWith("]")) {
     const inner = raw.slice(1, -1).trim()
     if (!inner) return []
@@ -308,6 +315,25 @@ if (existsSync(codexBasePath)) {
   if (existsSync(codexLocalPath)) {
     const localText = readFileSync(codexLocalPath, "utf-8")
     deepMerge(merged, parseSimpleToml(localText))
+  }
+  // Preserve Codex-managed state when regenerating config.
+  if (existsSync(codexOutPath)) {
+    const existing = parseSimpleToml(readFileSync(codexOutPath, "utf-8"))
+    for (const key of ["projects", "notice", "tui"]) {
+      if (existing[key] !== undefined) {
+        merged[key] = deepMerge(
+          existing[key] as Record<string, unknown>,
+          (merged[key] as Record<string, unknown> | undefined) ?? {},
+        )
+      }
+    }
+    const hooks = existing.hooks as Record<string, unknown> | undefined
+    if (hooks?.state !== undefined) {
+      merged.hooks = {
+        ...(merged.hooks as Record<string, unknown> | undefined),
+        state: hooks.state,
+      }
+    }
   }
   // Remove existing mcp_servers
   delete merged.mcp_servers
