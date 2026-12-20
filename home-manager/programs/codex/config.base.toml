@@ -1,14 +1,20 @@
+# Base Codex config. sync-mcp.ts merges this with config.local.toml and MCP
+# servers into ~/.codex/config.toml.
+# Reference: https://developers.openai.com/codex/config-reference
+
 check_for_update_on_startup = false
+
+# Model
 model = "gpt-6.3-astra"
-personality = "pragmatic"
-
-approval_policy = "never"
-sandbox_mode = "danger-full-access"
-web_search = "live"
-
 model_reasoning_effort = "high"
 hide_agent_reasoning = true
+
+# Permissions (built-in profile; replaces sandbox_mode)
+approval_policy = "never"
+default_permissions = ":danger-full-access"
+web_search = "live"
+
+# Instructions
 project_doc_fallback_filenames = ["CLAUDE.md"]
 
-[features]
-hooks = true
+# Lifecycle hooks are on by default (features.hooks) and load from ~/.codex/hooks.json.
