@@ -353,8 +353,8 @@ workspaces.setup({
   bin = "/opt/homebrew/bin/rex-workspaces",
   repos = "ghq list --full-path",
   layout = function(wt)
-    -- Run dr in the new worktree; keep an interactive shell for its editor
-    return workspaces.pane(wt, "zsh -ic 'dr; exec zsh -i'")
+    -- Run d in the new worktree and keep an interactive shell for its editor
+    return workspaces.pane(wt, "zsh -ic 'd; exec zsh -i'")
   end,
 })
 rex.bind("cmd+n", "workspaces_open_repo")

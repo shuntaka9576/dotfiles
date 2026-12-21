@@ -65,7 +65,7 @@ in
         tmux send-keys -t "$WIN_NAME.0" "c" C-m;
         lazygit
       '';
-      d = ''
+      dt = ''
         print -n "agent [c]laude / code[x] / [o]pencode / [p]i / [a]gy (default: c): ";
         read _agent_choice;
         case "$_agent_choice" in
@@ -118,9 +118,9 @@ in
     initContent = ''
       ${builtins.readFile ./.zshrc}
 
-      dr() {
+      d() {
         if [[ -z "''${REX_BLOCK:-}" ]]; then
-          print -u2 'dr: run this command inside a Rex terminal'
+          print -u2 'd: run this command inside a Rex terminal'
           return 1
         fi
 
