@@ -6,17 +6,6 @@
   dockerTools,
 }:
 {
-  agentoast = {
-    pname = "agentoast";
-    version = "v0.56.0";
-    src = fetchFromGitHub {
-      owner = "shuntaka9576";
-      repo = "agentoast";
-      rev = "v0.56.0";
-      fetchSubmodules = false;
-      sha256 = "sha256-9YeQj5V0raaQuI+7oA4FXdcvuxerzoFR/qtWumRVUps=";
-    };
-  };
   anthropic-skills = {
     pname = "anthropic-skills";
     version = "c82f95bc9d46711013adb11f692bcd915f559ce0";

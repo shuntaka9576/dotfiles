@@ -29,26 +29,6 @@
   "model": "opus[1m]",
   "enableAllProjectMcpServers": true,
   "hooks": {
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "agentoast hook claude"
-          }
-        ]
-      }
-    ],
-    "Notification": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "agentoast hook claude"
-          }
-        ]
-      }
-    ],
     "SessionStart": [
       {
         "hooks": [
