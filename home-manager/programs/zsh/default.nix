@@ -47,7 +47,8 @@ in
         fi
         git -C "$DEPLOY_PATH" checkout --detach "$(git rev-parse HEAD)"
       '';
-      an = "agentoast send --badge Done --badge-color green --tmux-pane $TMUX_PANE";
+      # --tmux-pane only inside tmux; outside it (e.g. Rex) TMUX_PANE is empty and the flag would lack a value
+      an = "agentoast send --badge Done --badge-color green \${TMUX_PANE:+--tmux-pane=$TMUX_PANE}";
       x = ''
         tmux rename-window "$(basename `pwd` | cut -c1-4)";
         tmux new-window -n "n" "zsh -c 'nvim; exec zsh'";
