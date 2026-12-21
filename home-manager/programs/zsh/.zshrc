@@ -75,8 +75,48 @@ if [[ "$(uname)" == "Darwin" ]]; then
   export LIBRARY_PATH="$LIBRARY_PATH:/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib"
 fi
 
+# fzf in a split below the current pane (like fzf-tmux's default layout).
+# tmux: fzf-tmux. Rex: `rex split --wait` with fzf reading/writing through files. Otherwise: plain fzf.
+function fzf-pane() {
+  if [[ -n $TMUX ]]; then
+    fzf-tmux "$@"
+    return
+  fi
+  if [[ -z $REX_BLOCK ]] || (( ! $+commands[rex] )); then
+    fzf "$@"
+    return
+  fi
+
+  local dir
+  dir=$(mktemp -d "${TMPDIR:-/tmp}/fzf-pane.XXXXXX") || return
+  if ! mkfifo "$dir/in"; then
+    rmdir -- "$dir"
+    return 1
+  fi
+  # Stream the candidates as fzf-tmux does, so fzf starts before the input ends
+  { cat >"$dir/in" } <&0 &!
+  local writer=$!
+
+  rex split -b "$REX_BLOCK" --split=below --ratio 50 --cwd "$PWD" --label fzf --wait \
+    -- /bin/sh -c 'in=$1 out=$2; shift 2; exec fzf "$@" <"$in" >"$out"' fzf-pane "$dir/in" "$dir/out" "$@" \
+    </dev/null >/dev/null 2>"$dir/err"
+  local st=$?
+
+  # Unblock the writer if fzf never opened the FIFO (e.g. the split failed)
+  kill $writer 2>/dev/null
+  if [[ -f $dir/out ]]; then
+    cat -- "$dir/out"
+  else
+    # fzf never started: show why. Otherwise rex only reports fzf's exit status (Esc, no match).
+    cat -- "$dir/err" >&2
+  fi
+  rm -f -- "$dir/in" "$dir/out" "$dir/err"
+  rmdir -- "$dir"
+  return $st
+}
+
 function ghq-fzf() {
-  local target_dir=$(ghq list | fzf-tmux --reverse --query="$LBUFFER")
+  local target_dir=$(ghq list | fzf-pane --reverse --query="$LBUFFER")
   local ghq_root=$(ghq root)
 
   if [ -n "$target_dir" ]; then
@@ -98,7 +138,7 @@ function ghq-fzf() {
         if [ ${#worktrees[@]} -eq 1 ]; then
           target="${worktrees[1]}"
         elif [ ${#worktrees[@]} -gt 1 ]; then
-          target=$(printf '%s\n' "${worktrees[@]}" | fzf-tmux --reverse --prompt="worktree> ")
+          target=$(printf '%s\n' "${worktrees[@]}" | fzf-pane --reverse --prompt="worktree> ")
         fi
       fi
 
