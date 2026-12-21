@@ -349,6 +349,8 @@ package.path = lua .. "?.lua;" .. lua .. "?/init.lua;" .. package.path
 
 local workspaces = require("rex-workspaces")
 workspaces.setup({
+  -- The Rex server started by the app runs with launchd's PATH (/usr/bin:/bin:/usr/sbin:/sbin)
+  bin = "/opt/homebrew/bin/rex-workspaces",
   repos = "ghq list --full-path",
   layout = function(wt)
     -- Run dr in the new worktree; keep an interactive shell for its editor
