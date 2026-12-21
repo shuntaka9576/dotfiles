@@ -114,6 +114,18 @@ Quit Rex (`Cmd+Q`) if it is running, then apply the tracked GUI preferences snap
 make rex-apply
 ```
 
+10. **Rex Agent Integration** (optional)
+
+The Rex `SessionStart` hooks for Claude Code and Codex are tracked in `home-manager/programs/claude/settings.json` and `home-manager/programs/codex/hooks.json`. After `make switch`, reinstall the Rex skill from a shell (so `CLAUDE_CONFIG_DIR` is set). `rex skill setup` only installs what is missing, so remove the existing skill copies first:
+
+```bash
+rm -rf ~/.config/claude/skills/rex ~/.agents/skills/rex ~/.claude/skills/rex
+rex skill setup
+rex skill status  # every agent should report skill/hook as current
+```
+
+Hooks report `unchanged`, and the skill is created again (`~/.config/claude/skills/rex`, `~/.agents/skills/rex`). Do not use `rex skill remove`: it removes the hooks as well, and those live in the Nix-managed files above. Do not use Settings > Integrations > "Integrate with available agents" in the Rex app: the app is launched without `CLAUDE_CONFIG_DIR`, so it installs the Claude Code skill and hook into the unused `~/.claude`.
+
 ### Manual Application Installation
 
 - Happy Hacking Keyboard.app
