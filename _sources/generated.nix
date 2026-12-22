@@ -74,6 +74,17 @@
       sha256 = "sha256-O/UZ4wruEl4mifOHiBjv6YAzk0sHa5wEL+vrlYe/VXs=";
     };
   };
+  yomiyasu = {
+    pname = "yomiyasu";
+    version = "v3.6.0";
+    src = fetchFromGitHub {
+      owner = "nanaism";
+      repo = "yomiyasu";
+      rev = "v3.6.0";
+      fetchSubmodules = false;
+      sha256 = "sha256-1CZSVUbrvraAUtgPDS9ktlnRURjyV3xz4aVUeyThLzE=";
+    };
+  };
   zenn-markdown-skill = {
     pname = "zenn-markdown-skill";
     version = "v0.1.0";
