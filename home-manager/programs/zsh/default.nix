@@ -118,6 +118,8 @@ in
     initContent = ''
       ${builtins.readFile ./.zshrc}
 
+      # Prezto's directory module aliases d to "dirs -v".
+      (( $+aliases[d] )) && unalias d
       d() {
         if [[ -z "''${REX_BLOCK:-}" ]]; then
           print -u2 'd: run this command inside a Rex terminal'
