@@ -51,6 +51,13 @@ preexec() {
 }
 
 precmd() {
+  # Rex 1.0.1 workaround: the input cursor could disappear in Claude Code and
+  # Codex even while Rex reported cursor_visible=true. Reapply a steady orange
+  # block at each prompt so it is set before launch and restored after exit.
+  if [[ ${TERM_PROGRAM:-} == rex && -z ${TMUX:-} && -t 1 ]]; then
+    printf '\033[?25h\033[2 q\033]12;#ff9e64\007'
+  fi
+
   if [[ -n $_prompt_start_time ]]; then
     local elapsed_ms=$(printf '%.0f' $(( (EPOCHREALTIME - _prompt_start_time) * 1000 )))
     if [[ $elapsed_ms -ge 1000 ]]; then
