@@ -22,4 +22,5 @@ JSON 出力の `profiles` 配列からプロファイル一覧をユーザーに
 
 各プロファイルについて以下の情報を含める:
 - プロファイル名
-- MFA の要否（`requiresMfa`）
+- 認証方式（`isSso` が true なら IAM Identity Center、false なら従来の aws-vault 経路）
+- `mfa_serial` の設定有無（`requiresMfa`）。SSO ログイン時の MFA 要否はこの値から判定できない。

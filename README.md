@@ -218,6 +218,18 @@ make rex-apply    # apply gui-settings.plist (quit Rex first)
 make rex-test     # run isolated settings-sync tests
 ```
 
+### AWS sign-in from an iPhone
+
+With an existing IAM Identity Center profile in `~/.aws/config`, run this in a Rex shell when the SSO session expires.
+
+```bash
+aws-login                  # Uses the private profile
+```
+
+Open the URL in Safari on your iPhone, check the device code against the one in Rex and approve the sign-in. Keep the code in Rex and Safari. The command checks AWS access after approval. Your running agent can retry immediately.
+
+For another SSO profile, run `aws-login PROFILE`. Use `aws --profile PROFILE ...` for subsequent commands. The AWS agent skills select the profile explicitly. No global `AWS_PROFILE` is set. The AWS CLI caches SSO tokens under `~/.aws/sso/cache` on the Mac, accessible to processes running as your user. Non-SSO profiles still use aws-vault.
+
 ## Shortcuts
 
 A unified quick reference across HHKB Studio (`Profile1`, `Fn` = `Fn1` right of Right Shift, `Left Cmd` = left of Space), `tmux` (prefix `Ctrl+k`), WezTerm, Neovim (`<leader>` = `,`), Pi, and zsh. See [Installation (Windows)](#installation-windows) and [HHKB Studio Cheat Sheet](#hhkb-studio-cheat-sheet) for hardware and OS-specific details.

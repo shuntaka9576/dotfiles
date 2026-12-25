@@ -17,40 +17,32 @@ argument-hint: "<profile>"
 
 また、`--max-items` や `--limit` が使えるコマンドでは積極的に使用し、取得件数を制限する。
 
-## 重要: aws-vault 経由での実行
+## プロファイルと認証
 
-全ての `aws` コマンドは **必ず `aws-vault exec <profile> --` を前置して実行すること**。
+`~/dotfiles/home-manager/programs/agent/scripts/parse-aws-config.ts` を実行する。
+`$ARGUMENTS` で指定されたプロファイルを使う。未指定で候補が 1 件ならそれを使い、複数ならユーザーに選択してもらう。該当しない場合は別のプロファイルに切り替えない。
 
-```bash
-# 正しい例
-aws-vault exec <profile> -- aws logs describe-log-groups ...
+以下の例の `<profile>` は選んだプロファイル名に置き換える。
 
-# 間違った例（直接実行は禁止）
-aws logs describe-log-groups ...
-```
-
-## 引数
-
-`$ARGUMENTS` として AWS プロファイル名が渡される。
-
-プロファイル名が未指定の場合は、`~/dotfiles/home-manager/programs/agent/scripts/parse-aws-config.ts` を実行してプロファイル一覧を取得し、AskUserQuestion でユーザーにプロファイルを選択させる。
+- `isSso: true` なら各コマンドを例のとおり `aws --profile <profile>` で実行する。aws-vault は使わない。
+- `isSso: false` なら各コマンドの `aws --profile <profile>` を `aws-vault exec <profile> -- aws` に置き換える。
 
 ## ワークフロー
 
 ### ステップ 1: 認証確認
 
 ```bash
-aws-vault exec <profile> -- aws sts get-caller-identity --query '{Account:Account,Arn:Arn}' --output table
+aws --profile <profile> sts get-caller-identity --query '{Account:Account,Arn:Arn}' --output table
 ```
 
-認証エラーの場合は、`/aws:vault-exec` でセッションを確立する必要がある旨を案内して終了する。
+SSO の未ログイン・期限切れの場合は、ユーザーに別のシェルで `aws-login <profile>` の実行を案内する。`private` なら `aws-login` だけでよい。認証コードや MFA はチャットに貼らせない。ログイン完了後に同じプロファイルで再試行する。権限不足や通信エラーはログイン切れと区別して報告する。
 
 ### ステップ 2: ロググループの選択
 
 ロググループ一覧を取得する:
 
 ```bash
-aws-vault exec <profile> -- aws logs describe-log-groups \
+aws --profile <profile> logs describe-log-groups \
   --query 'logGroups[].{name:logGroupName,storedBytes:storedBytes,retentionDays:retentionInDays}' \
   --output table \
   --max-items 30
@@ -78,7 +70,7 @@ aws-vault exec <profile> -- aws logs describe-log-groups \
 #### 方法 A: filter-log-events (パターン検索)
 
 ```bash
-aws-vault exec <profile> -- aws logs filter-log-events \
+aws --profile <profile> logs filter-log-events \
   --log-group-name "<log-group>" \
   --filter-pattern "<pattern>" \
   --start-time <epoch-ms> \
@@ -97,7 +89,7 @@ aws-vault exec <profile> -- aws logs filter-log-events \
 
 ```bash
 # クエリ開始
-QUERY_ID=$(aws-vault exec <profile> -- aws logs start-query \
+QUERY_ID=$(aws --profile <profile> logs start-query \
   --log-group-name "<log-group>" \
   --start-time <epoch> \
   --end-time <epoch> \
@@ -109,7 +101,7 @@ QUERY_ID=$(aws-vault exec <profile> -- aws logs start-query \
 sleep 3
 
 # 結果取得
-aws-vault exec <profile> -- aws logs get-query-results \
+aws --profile <profile> logs get-query-results \
   --query-id "$QUERY_ID" \
   --query '{status:status,results:results[:20]}'
 ```
@@ -122,7 +114,7 @@ aws-vault exec <profile> -- aws logs get-query-results \
 #### 方法 C: tail (直近のログ確認)
 
 ```bash
-aws-vault exec <profile> -- aws logs tail "<log-group>" \
+aws --profile <profile> logs tail "<log-group>" \
   --since 5m \
   --format short
 ```
@@ -134,7 +126,7 @@ aws-vault exec <profile> -- aws logs tail "<log-group>" \
 まずストリーム一覧を取得:
 
 ```bash
-aws-vault exec <profile> -- aws logs describe-log-streams \
+aws --profile <profile> logs describe-log-streams \
   --log-group-name "<log-group>" \
   --order-by LastEventTime \
   --descending \
@@ -146,7 +138,7 @@ aws-vault exec <profile> -- aws logs describe-log-streams \
 AskUserQuestion でストリームを選択させた後:
 
 ```bash
-aws-vault exec <profile> -- aws logs get-log-events \
+aws --profile <profile> logs get-log-events \
   --log-group-name "<log-group>" \
   --log-stream-name "<stream>" \
   --start-time <epoch-ms> \

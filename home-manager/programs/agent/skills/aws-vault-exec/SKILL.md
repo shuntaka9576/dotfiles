@@ -1,56 +1,33 @@
 ---
 name: aws-vault-exec
-description: aws-vault exec によるAWS認証
+description: AWS の認証確認。SSO プロファイルは AWS CLI、その他は aws-vault を使用する。
 argument-hint: "<profile>"
 ---
 
-# aws-vault exec によるAWS認証
-
-## 引数
-
-`$ARGUMENTS` として AWS プロファイル名が渡される。
-
-プロファイル名が未指定の場合は、`~/dotfiles/home-manager/programs/agent/scripts/parse-aws-config.ts` を実行してプロファイル一覧を取得し、AskUserQuestion でユーザーにプロファイルを選択させる。
-
-## ワークフロー
-
-### ステップ 1: MFA トークン入力（必要な場合のみ）
-
-まず以下のスクリプトを実行してプロファイル情報を取得する:
+# AWS の認証確認
 
 ```bash
 ~/dotfiles/home-manager/programs/agent/scripts/parse-aws-config.ts
 ```
 
-指定されたプロファイルの `requiresMfa` が `true` の場合のみ:
-- AskUserQuestion でユーザーに「MFA トークン（6桁の数字）を入力してください」と問い合わせる
-- 選択肢は不要（テキスト入力のみ）。options には以下のように MFA デバイスの確認を促す選択肢を提示する:
-  - "MFA デバイスを確認して入力します"（ユーザーは "Other" からトークンを直接入力）
+`$ARGUMENTS` のプロファイルを選ぶ。未指定で候補が 1 件ならそれを使い、複数ならユーザーに選択してもらう。以下の `<profile>` は選んだプロファイル名に置き換える。認証に失敗しても他のプロファイルや認証方式には切り替えない。
 
-### ステップ 2: セッション認証
+## IAM Identity Center（`isSso: true`）
 
-MFA が必要な場合:
 ```bash
-aws-vault exec <profile> -t <mfa-token> -- aws sts get-caller-identity
+aws --profile <profile> sts get-caller-identity --query '{Account:Account,Arn:Arn}' --output table
 ```
 
-MFA が不要な場合:
+- 成功したら以降も `aws --profile <profile> ...` を使う。aws-vault は不要。
+- SSO が未ログインまたは期限切れなら、ユーザーに別のターミナルで `aws-login <profile>` を実行するよう案内する。`private` の場合は `aws-login` だけでよい。iPhone の Safari で承認後、同じコマンドで接続を再確認する。
+- それ以外のエラーでは原因を報告する。アクセス拒否をログイン切れとみなさない。
+
+## その他のプロファイル（`isSso: false`）
+
 ```bash
-aws-vault exec <profile> -- aws sts get-caller-identity
+aws-vault exec <profile> -- aws sts get-caller-identity --query '{Account:Account,Arn:Arn}' --output table
 ```
 
-**注意事項**:
-- `aws-vault exec` は子プロセスに AWS 環境変数を自動エクスポートする
-- 初回実行時に macOS の keychain パスワードダイアログが表示される場合がある（Bash ツールの実行には影響しない）
-- 認証成功するとセッションがキャッシュされる
+以降の AWS 操作にも毎回 `aws-vault exec <profile> -- aws ...` を使う。対話認証が必要なら本人がターミナルで実行する。
 
-### ステップ 3: 結果案内
-
-認証成功を確認したら、以下を案内する:
-
-- 認証されたアカウント情報（`get-caller-identity` の結果）を表示
-- セッションが確立されたため、以降は通常の AWS CLI コマンドを直接実行できることを説明:
-  ```
-  aws <command>
-  ```
-- セッションがキャッシュ済みのため、以降の実行では MFA 入力は不要であることを伝える
+いずれの方式でも、デバイスコード、MFA、トークンをチャットに貼らせない。接続先の確認に必要な情報だけを報告する。

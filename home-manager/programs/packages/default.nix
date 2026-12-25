@@ -40,6 +40,21 @@ in
       ghq
 
       awscli2
+      (writeShellApplication {
+        name = "aws-login";
+        runtimeInputs = [ awscli2 ];
+        text = ''
+          profile=''${1-private}
+          if (( $# > 1 )) || [[ "$profile" == -* || -z "$profile" ]]; then
+            echo 'Usage: aws-login [profile] (default: private)' >&2
+            exit 2
+          fi
+          # Device authorization lets Safari on the phone approve the Mac's CLI session.
+          aws sso login --profile "$profile" --use-device-code --no-browser
+          aws sts get-caller-identity --profile "$profile" --no-cli-pager >/dev/null
+          printf 'AWS access verified for profile %s.\n' "$profile"
+        '';
+      })
       hey
       google-java-format
       goreleaser

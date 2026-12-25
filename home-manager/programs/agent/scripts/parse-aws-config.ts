@@ -2,6 +2,7 @@
 
 interface Profile {
   name: string
+  isSso: boolean
   requiresMfa: boolean
   region: string | null
 }
@@ -14,7 +15,7 @@ const main = () => {
       Deno.exit(1)
     }
 
-    const configPath = `${homeDir}/.aws/config`
+    const configPath = Deno.env.get("AWS_CONFIG_FILE") || `${homeDir}/.aws/config`
     let content: string
     try {
       content = Deno.readTextFileSync(configPath)
@@ -26,12 +27,14 @@ const main = () => {
     const profiles: Profile[] = []
     let currentProfile: string | null = null
     let currentRegion: string | null = null
+    let isSso = false
     let currentRequiresMfa = false
 
     const flushProfile = () => {
       if (currentProfile !== null) {
         profiles.push({
           name: currentProfile,
+          isSso,
           requiresMfa: currentRequiresMfa,
           region: currentRegion,
         })
@@ -46,6 +49,7 @@ const main = () => {
         flushProfile()
         currentProfile = profileMatch[1]
         currentRegion = null
+        isSso = false
         currentRequiresMfa = false
         continue
       }
@@ -69,6 +73,8 @@ const main = () => {
 
       if (key === "region") {
         currentRegion = value
+      } else if (key === "sso_session" || key === "sso_start_url") {
+        isSso = true
       } else if (key === "mfa_serial") {
         currentRequiresMfa = true
       }
