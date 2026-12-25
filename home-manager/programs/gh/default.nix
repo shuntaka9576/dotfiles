@@ -1,4 +1,12 @@
-_: {
+{ config, pkgs, ... }:
+{
+  home.packages = pkgs.lib.optional pkgs.stdenv.hostPlatform.isDarwin (
+    import ./agent.nix {
+      inherit pkgs;
+      aliases = config.programs.zsh.shellAliases;
+    }
+  );
+
   programs.gh = {
     enable = true;
     gitCredentialHelper = {

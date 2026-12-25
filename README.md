@@ -126,6 +126,63 @@ rex skill status  # every agent should report skill/hook as current
 
 Hooks report `unchanged`, and the skill is created again (`~/.config/claude/skills/rex`, `~/.agents/skills/rex`). Do not use `rex skill remove`: it removes the hooks as well, and those live in the Nix-managed files above. Do not use Settings > Integrations > "Integrate with available agents" in the Rex app: the app is launched without `CLAUDE_CONFIG_DIR`, so it installs the Claude Code skill and hook into the unused `~/.claude`.
 
+<a id="github-authentication-for-claude-code-and-codex"></a>
+
+11. **GitHub authentication for Claude Code, Codex and Antigravity** (optional, macOS)
+
+Use `dev c`, `dev co` or `dev a` when you want to continue a session from an iPhone through Rex without approving GitHub pushes in 1Password. Plain `c`, `co`, `a` and the Rex `d` shortcut keep their usual authentication.
+
+On an existing installation, apply the updated dotfiles once from `~/dotfiles`.
+
+```bash
+make switch
+```
+
+If you already saved the token under `github-ai-development` for `shuntaka9576`, skip token creation and run `ai-github-setup --check` to verify it.
+
+Open GitHub's [pre-filled fine-grained token form](https://github.com/settings/personal-access-tokens/new?name=ai-development&target_name=shuntaka9576&contents=write&pull_requests=write) in your browser.
+
+```bash
+open 'https://github.com/settings/personal-access-tokens/new?name=ai-development&target_name=shuntaka9576&contents=write&pull_requests=write'
+```
+
+Choose an expiration date and **Only select repositories**, then select the repositories you need. Verify that the owner is `shuntaka9576`, **Contents** and **Pull requests** have **Read and write** access, and **Metadata** has **Read-only** access. Leave other permissions disabled. Click **Generate token** and copy the token.
+
+In a regular terminal on the Mac, run this command and paste the token only at the hidden prompt. It saves the token in Keychain and verifies the GitHub login.
+
+```bash
+ai-github-setup
+```
+
+Start one of these sessions in a selected private repository. The shortcuts preserve the options from the corresponding shell aliases.
+
+```bash
+dev c               # Claude Code
+dev co              # Codex
+dev a               # Antigravity
+dev c --continue    # Continue Claude Code
+dev co resume       # Resume Codex
+```
+
+For the CLI defaults without alias flags, use `claude-dev`, `codex-dev` or `agy-dev`. Ask the agent to run these read-only checks.
+
+```bash
+git ls-remote origin HEAD
+gh pr list
+```
+
+Complete any Keychain approval on the Mac. Keep the Mac awake, lock the screen and repeat the checks in the same Rex session from your iPhone. A locked Keychain or a separate commit signing policy may still require local approval.
+
+**Scope and security.** Only the dedicated session rewrites GitHub URLs for `shuntaka9576` to HTTPS. Git SSH transport is disabled throughout that session, including for other hosts and submodules. Use a regular session for those repositories. A Git credential helper reads Keychain on demand. A private `gh` wrapper sets `GH_TOKEN` for GitHub CLI and potentially its children. The agent starts without the PAT. Processes under the same macOS account can still request credentials directly. This does not provide OS-level isolation.
+
+**Maintenance.** [Edit the token's repository access](https://github.com/settings/personal-access-tokens) to add repositories. To rotate, run `ai-github-setup` with a new token, verify access and revoke the old token. Running sessions use the new token on their next credential request.
+
+**Removal.** Revoke the token on GitHub and delete only its Keychain entry. To remove the launchers as well, remove the `agent.nix` package from `home-manager/programs/gh/default.nix` and run `make switch`.
+
+```bash
+/usr/bin/security delete-generic-password -a shuntaka9576 -s github-ai-development
+```
+
 ### Manual Application Installation
 
 - Happy Hacking Keyboard.app
@@ -230,7 +287,8 @@ A unified quick reference across HHKB Studio (`Profile1`, `Fn` = `Fn1` right of 
 | Pi | `/btw` / `/review` / `/answer` | Side chat / Code review / Interactive Q&A (`mitsupi`) |
 | Pi | `/subagents` / `/powerline` / `/websearch` | Subagents / Footer config / Web search |
 | Shell | `d` | Launch `tmux` workspace (left `nvim` + shell, right 2 panes of `c`/`x`/`o`/`p`/`a`) |
-| Shell | `c` / `co` / `o` / `pi` | Launch Claude Code / Codex / OpenCode / Pi |
+| Shell | `c` / `co` / `a` / `o` / `pi` | Launch Claude Code / Codex / Antigravity / OpenCode / Pi |
+| Shell | `dev c` / `dev co` / `dev a` | Launch Claude Code / Codex / Antigravity with the [dedicated GitHub token](#github-authentication-for-claude-code-and-codex) |
 | Shell | `wsc` | Create and switch git worktree (`wt switch --create`) |
 
 ## Design
