@@ -8,27 +8,27 @@
 {
   anthropic-skills = {
     pname = "anthropic-skills";
-    version = "c82f95bc9d46711013adb11f692bcd915f559ce0";
+    version = "719bc4d770751e89b8937629f83a2f87bcdef070";
     src = fetchFromGitHub {
       owner = "anthropics";
       repo = "skills";
-      rev = "c82f95bc9d46711013adb11f692bcd915f559ce0";
+      rev = "719bc4d770751e89b8937629f83a2f87bcdef070";
       fetchSubmodules = false;
-      sha256 = "sha256-nRGOpLtU+chTbXIm5j9nKTLWFhGz4I16NF3f0GAZibU=";
+      sha256 = "sha256-xpSuQcB2C81rJ4PZmTVooP7ZImtxVAbYtRzOsiNC2/I=";
     };
-    date = "2026-12-04";
+    date = "2026-12-22";
   };
   gh-infra = {
     pname = "gh-infra";
-    version = "e1a8bba792d0525c98a1382ae4a8c28c4096e584";
+    version = "4b3c36d32afce54bc41f0df9dd772c3030cc193a";
     src = fetchFromGitHub {
       owner = "babarot";
       repo = "gh-infra";
-      rev = "e1a8bba792d0525c98a1382ae4a8c28c4096e584";
+      rev = "4b3c36d32afce54bc41f0df9dd772c3030cc193a";
       fetchSubmodules = false;
-      sha256 = "sha256-jQEthaafUhlRC8yeiWPv7SYjA0QG11EMsoNSv9QQUCk=";
+      sha256 = "sha256-d7ILF8gwXx44wDGi9UaPZK6FRl78Tv0PQ0XcbZWB0no=";
     };
-    date = "2026-12-19";
+    date = "2026-12-28";
   };
   google-workspace-cli = {
     pname = "google-workspace-cli";
@@ -76,13 +76,13 @@
   };
   yomiyasu = {
     pname = "yomiyasu";
-    version = "v3.6.0";
+    version = "v3.6.1";
     src = fetchFromGitHub {
       owner = "nanaism";
       repo = "yomiyasu";
-      rev = "v3.6.0";
+      rev = "v3.6.1";
       fetchSubmodules = false;
-      sha256 = "sha256-1CZSVUbrvraAUtgPDS9ktlnRURjyV3xz4aVUeyThLzE=";
+      sha256 = "sha256-RNbLO2VyUcyQzkf0ChoDwfh18RLmuwTGdKkv30ESTeA=";
     };
   };
   zenn-markdown-skill = {
