@@ -115,7 +115,9 @@ let
       c) shift; exec ${aliases.c} "$@" ;;
       co) shift; exec ${aliases.co} "$@" ;;
       a) shift; exec ${aliases.a} "$@" ;;
-      *) echo 'Usage: dev {c|co|a} [args...]' >&2; exit 2 ;;
+      # Reuse the same Git config and private gh for one command in an existing session.
+      git|gh) exec "$@" ;;
+      *) echo 'Usage: dev {c|co|a|git|gh} [args...]' >&2; exit 2 ;;
     esac
   '';
 in

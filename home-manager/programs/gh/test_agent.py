@@ -126,6 +126,9 @@ def test_launchers():
         assert run("git", "ls-remote", "--get-url", https) == ssh
         for url in [https, ssh, "ssh://git@github.com/shuntaka9576/demo.git"]:
             assert agent("git", "ls-remote", "--get-url", url) == https
+            assert run("dev", "git", "ls-remote", "--get-url", url) == https
+        assert run("dev", "git", "config", "test.keep") == "yes"
+        run("dev", "gh", "auth", "token", fail=True)
         agent("git", "ls-remote", "git@github.com:other/demo.git", fail=True)
         agent(
             "git",
@@ -158,12 +161,17 @@ def test_launchers():
         agent("git", "-C", "work", "push", "origin", "main")
         agent("git", "-C", "work", "pull", "--ff-only")
         assert len((root / "calls").read_text().splitlines()) == 3
+        run("dev", "git", "-C", "work", "push", "--dry-run", "origin", "main")
+        assert len((root / "calls").read_text().splitlines()) == 4
         for action in ["list", "create", "diff", "view"]:
             assert agent("gh", "pr", action) == "pr " + action
+            assert run("dev", "gh", "pr", action) == "pr " + action
         run("ai-github-setup", "--check")
         run("ai-github-setup", "--check", LOGIN="wrong-owner", fail=True)
         agent("git", "ls-remote", ssh, REJECT="yes", fail=True)
         for state in ["missing", "empty"]:
+            run("dev", "gh", "pr", "list", KEYCHAIN=state, fail=True)
+            run("dev", "git", "ls-remote", ssh, KEYCHAIN=state, fail=True)
             agent("gh", "pr", "list", KEYCHAIN=state, fail=True)
             agent("git", "ls-remote", ssh, KEYCHAIN=state, fail=True)
         assert not (root / "fallback").exists()

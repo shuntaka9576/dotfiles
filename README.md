@@ -154,7 +154,16 @@ In a regular terminal on the Mac, run this command and paste the token only at t
 ai-github-setup
 ```
 
-Start one of these sessions in a selected private repository. The shortcuts preserve the options from the corresponding shell aliases.
+From a regular shell or an already running agent, prefix a single command with `dev` to use the dedicated token. No restart is needed. Subsequent plain `git` and `gh` commands keep their original authentication.
+
+```bash
+dev git push --dry-run    # Check push access without updating the remote
+dev git push
+dev gh pr list
+dev gh pr create
+```
+
+To use the token throughout an agent session, start one of these launchers. They preserve the options from the corresponding shell aliases.
 
 ```bash
 dev c               # Claude Code
@@ -173,7 +182,7 @@ gh pr list
 
 Complete any Keychain approval on the Mac. Keep the Mac awake, lock the screen and repeat the checks in the same Rex session from your iPhone. A locked Keychain or a separate commit signing policy may still require local approval.
 
-**Scope and security.** Only the dedicated session rewrites GitHub URLs for `shuntaka9576` to HTTPS. Git SSH transport is disabled throughout that session, including for other hosts and submodules. Use a regular session for those repositories. A Git credential helper reads Keychain on demand. A private `gh` wrapper sets `GH_TOKEN` for GitHub CLI and potentially its children. The agent starts without the PAT. Processes under the same macOS account can still request credentials directly. This does not provide OS-level isolation.
+**Scope and security.** The dedicated command or session rewrites GitHub URLs for `shuntaka9576` to HTTPS. Git SSH transport is disabled within that command or session, including for other hosts and submodules. Use a regular session for those repositories. A Git credential helper reads Keychain on demand. A private `gh` wrapper sets `GH_TOKEN` for GitHub CLI and potentially its children. The agent starts without the PAT. Processes under the same macOS account can still request credentials directly. This does not provide OS-level isolation.
 
 **Maintenance.** [Edit the token's repository access](https://github.com/settings/personal-access-tokens) to add repositories. To rotate, run `ai-github-setup` with a new token, verify access and revoke the old token. Running sessions use the new token on their next credential request.
 
@@ -300,6 +309,7 @@ A unified quick reference across HHKB Studio (`Profile1`, `Fn` = `Fn1` right of 
 | Pi | `/subagents` / `/powerline` / `/websearch` | Subagents / Footer config / Web search |
 | Shell | `d` | Launch `tmux` workspace (left `nvim` + shell, right 2 panes of `c`/`x`/`o`/`p`/`a`) |
 | Shell | `c` / `co` / `a` / `o` / `pi` | Launch Claude Code / Codex / Antigravity / OpenCode / Pi |
+| Shell | `dev git` / `dev gh` | Use the [dedicated GitHub token](#github-authentication-for-claude-code-and-codex) for one command |
 | Shell | `dev c` / `dev co` / `dev a` | Launch Claude Code / Codex / Antigravity with the [dedicated GitHub token](#github-authentication-for-claude-code-and-codex) |
 | Shell | `wsc` | Create and switch git worktree (`wt switch --create`) |
 
