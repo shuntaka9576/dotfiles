@@ -114,7 +114,7 @@ Quit Rex (`Cmd+Q`) if it is running, then apply the tracked GUI preferences snap
 make rex-apply
 ```
 
-If your iPhone cannot connect to Rex, follow [Rex: Reconnect an iPhone over Tailscale](#rex-tailscale-troubleshooting) in Troubleshooting to check the HTTPS address and both TCP 443 grants.
+Home Manager [shares Rex server state](#rex-server-state) between the GUI and CLI. For iPhone timeouts, see [Rex: Reconnect an iPhone over Tailscale](#rex-tailscale-troubleshooting).
 
 10. **Rex Agent Integration** (optional)
 
@@ -379,6 +379,32 @@ defaults read <bundle-id> | grep "NSStatusItem Preferred Position"
 
 **Visibility:** on macOS 26, the per-app toggles are stored in the protected `~/Library/Group Containers/group.com.apple.secure-control-center-preferences` container, which cannot be read or written from the shell. They persist across reboots but must be set again by hand on a new Mac.
 
+### Rex Server State
+
+On macOS, [Home Manager](home-manager/programs/rex/default.nix) links `~/.local/state/rex` to `~/Library/Application Support/rex`. Rex 1.0.1 uses the first path when the shell exports `XDG_STATE_HOME` and the second when it is unset. Sharing the directory keeps the same server identity, sessions and [Tailscale node state](https://pkg.go.dev/tailscale.com/tsnet#example-Server-Dir) across launches. Only the link is managed. The state stays outside Git and the Nix store.
+
+**First migration.** Before `make switch`, check which `host-id` matches the running server. If the active directory will move, save your work, close all Rex sessions, quit the GUI and run `rex server stop --if-idle` from another terminal. Wait until the server has stopped before moving its files.
+
+| Existing state | What `make switch` does |
+| --- | --- |
+| Both directories | Keeps Application Support and backs up the XDG directory as `~/.local/state/rex.backup`. To keep XDG instead, move the Application Support directory aside before switching. |
+| XDG only | Moves the directory into Application Support before linking. |
+| Application Support only | Links to the existing directory. |
+| Neither | Creates a private directory in Application Support and links to it. |
+
+```sh
+# Before migration, compare the live host ID with the two local files.
+rex --autostart=false server status --json | jq -r .host_id
+for dir in "$HOME/Library/Application Support/rex" "$HOME/.local/state/rex"; do
+  if [ -f "$dir/host-id" ]; then printf '%s  ' "$dir"; cat "$dir/host-id"; fi
+done
+
+# After make switch, both paths should resolve to the same directory.
+test -L "$HOME/.local/state/rex" && \
+  test "$HOME/.local/state/rex" -ef "$HOME/Library/Application Support/rex" && \
+  echo "Rex state is shared"
+```
+
 ### Rex GUI Settings
 
 Rex's scriptable config (`home-manager/programs/rex/init.lua`) and theme source (`home-manager/programs/rex/tokyonight_night`) are symlinked via Home Manager, while GUI settings and imported custom themes live in `com.superlogical.rex` UserDefaults. Rather than hardcoding GUI preferences in `nix-darwin` and updating them manually after each GUI change, `home-manager/programs/rex/settings-sync.py` captures and applies an allowlisted snapshot at `home-manager/programs/rex/gui-settings.plist`:
@@ -637,7 +663,7 @@ Unresolved: when the older `cua_repl` entry was enabled with ChatGPT.app as its 
 <details>
 <summary>Rex: Reconnect an iPhone over Tailscale</summary>
 
-If Tailscale Ping succeeds but Rex times out, **compare the Mac Rex node's current IP with the destination of both TCP 443 grants**. A direct ping does not verify access to the HTTPS listener. Check this after a Rex update, a new sign-in or a node rename.
+If Rex is unavailable after a restart, run `rex --autostart=false server status`. If the host ID changed or the name gained a `-1` suffix, verify the [shared state directory](#rex-server-state) before signing in again or editing grants. If Tailscale Ping succeeds but Rex times out, compare the live Rex node's IP with both TCP 443 grants. Ping alone does not verify access to HTTPS.
 
 **Check the connection.**
 
