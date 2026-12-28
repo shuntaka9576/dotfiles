@@ -110,6 +110,8 @@ let
         "${target}/skill-creator".source = "${pkgs.sources.anthropic-skills.src}/skills/skill-creator";
         "${target}/worktrunk".source = "${pkgs.sources.worktrunk.src}/skills/worktrunk";
         "${target}/yomiyasu".source = "${pkgs.sources.yomiyasu.src}/skills/yomiyasu";
+        "${target}/shuntaka-markdown".source =
+          "${pkgs.sources.shuntaka-markdown-skill.src}/skills/shuntaka-markdown";
         "${target}/zenn-markdown".source = "${pkgs.sources.zenn-markdown-skill.src}/skills/zenn-markdown";
       };
     in

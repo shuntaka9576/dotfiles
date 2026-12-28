@@ -119,6 +119,27 @@
         },
         "version": "2026.1228.3"
     },
+    "shuntaka-markdown-skill": {
+        "cargoLock": null,
+        "date": "2026-12-29",
+        "extract": null,
+        "name": "shuntaka-markdown-skill",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "shuntaka9576",
+            "repo": "shuntaka-dev",
+            "rev": "9fc8c67e9d80d1b5dfb6e4f2105e0eb14427af2e",
+            "sha256": "sha256-Qz6TeWV0tGfwusEa03zIvoRetTHsZ0vN34kOk75/cIE=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "9fc8c67e9d80d1b5dfb6e4f2105e0eb14427af2e"
+    },
     "worktrunk": {
         "cargoLock": null,
         "date": null,

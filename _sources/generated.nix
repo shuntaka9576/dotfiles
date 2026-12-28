@@ -71,6 +71,18 @@
       sha256 = "sha256-EeuteWLgiHrvGY2grYmmPXb3CUeW7v3PzlIt5ulExys=";
     };
   };
+  shuntaka-markdown-skill = {
+    pname = "shuntaka-markdown-skill";
+    version = "9fc8c67e9d80d1b5dfb6e4f2105e0eb14427af2e";
+    src = fetchFromGitHub {
+      owner = "shuntaka9576";
+      repo = "shuntaka-dev";
+      rev = "9fc8c67e9d80d1b5dfb6e4f2105e0eb14427af2e";
+      fetchSubmodules = false;
+      sha256 = "sha256-Qz6TeWV0tGfwusEa03zIvoRetTHsZ0vN34kOk75/cIE=";
+    };
+    date = "2026-12-29";
+  };
   worktrunk = {
     pname = "worktrunk";
     version = "v0.85.1";
