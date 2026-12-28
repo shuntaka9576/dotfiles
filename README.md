@@ -114,6 +114,8 @@ Quit Rex (`Cmd+Q`) if it is running, then apply the tracked GUI preferences snap
 make rex-apply
 ```
 
+If your iPhone cannot connect to Rex, follow [Rex: Reconnect an iPhone over Tailscale](#rex-tailscale-troubleshooting) in Troubleshooting to check the HTTPS address and both TCP 443 grants.
+
 10. **Rex Agent Integration** (optional)
 
 The Rex `SessionStart` hooks for Claude Code and Codex are tracked in `home-manager/programs/claude/settings.json` and `home-manager/programs/codex/hooks.json`. After `make switch`, reinstall the Rex skill from a shell (so `CLAUDE_CONFIG_DIR` is set). `rex skill setup` only installs what is missing, so remove the existing skill copies first:
@@ -627,5 +629,42 @@ Check:
 Observed with Codex CLI v0.179.0 in Rex: Chrome opened `example.com` and returned its title. Computer Use captured Finder and clicked its empty title bar once without error. The session reported `node_repl` connected and `cua_repl` disabled. Standalone pointer movement was not available in that test.
 
 Unresolved: when the older `cua_repl` entry was enabled with ChatGPT.app as its command, initialization failed with a connection-closed error. The cause and its relationship to [openai/codex#20851](https://github.com/openai/codex/issues/20851) are unconfirmed.
+
+</details>
+
+<a id="rex-tailscale-troubleshooting"></a>
+
+<details>
+<summary>Rex: Reconnect an iPhone over Tailscale</summary>
+
+If Tailscale Ping succeeds but Rex times out, **compare the Mac Rex node's current IP with the destination of both TCP 443 grants**. A direct ping does not verify access to the HTTPS listener. Check this after a Rex update, a new sign-in or a node rename.
+
+**Check the connection.**
+
+1. On the Mac, open **Rex → Settings → Server**. Check that the server is running, **Serve over Tailscale** is on and **Limit access to your Tailscale account** is still enabled. Copy the **Remote Address**.
+2. In [Tailscale Machines](https://console.tailscale.com/admin/machines), find the Mac's **Rex** node by matching its MagicDNS name to that address. The Mac itself has a separate node. Verify the owner and current IPv4 address. A suffix such as `-1` can indicate a second registration. Check which node is live before renaming or deleting anything.
+3. In [Access controls → Policies](https://console.tailscale.com/admin/acls/visual/general-access-rules), check the two grants below against the live device records. If the Mac Rex IP changed, replace the old destination on both grants. Review the JSON preview before saving each change. Keep the sources and port restricted.
+
+| Source | Destination | Protocol and port |
+| --- | --- | --- |
+| iPhone's Tailscale node | Mac Rex node | `tcp:443` |
+| `rex-iphone` (Rex on iOS) | Mac Rex node | `tcp:443` |
+
+4. If the HTTPS listener still uses an old name, toggle **Serve over Tailscale** off and on once. This interrupts remote access. Leave the server running and stay signed in. Wait for the certificate request to finish and confirm that the Remote Address matches MagicDNS.
+5. On the iPhone, open **Rex → Remote Hosts** and reconnect. If the host is missing, select **Add Host → Set Up Manually** and enter the full HTTPS Remote Address. Check for **Connected** and a successful request from `rex-iphone` in the Mac log.
+
+**Check the Mac logs.**
+
+```sh
+(
+cd "$HOME/Library/Application Support/rex" || exit 1
+grep -hE 'tailnet https listener ready|requesting tailnet https certificate' servers/*.log | tail -5
+grep -h 'node=rex-iphone' servers/*.log | tail -3
+)
+```
+
+Keep logs, node state, keys and pairing codes out of Git. The GUI preferences managed by `make rex-apply` exclude Tailscale state and do not update the grants.
+
+**Incident on 2026-12-28.** The old state under `~/.local/state/rex` and the active state under `~/Library/Application Support/rex` had different host IDs. The HTTPS listener initially used a name ending in `-1`. Restarting the Tailscale listener obtained a certificate for the current name, but connections still timed out. Both grants still pointed at the previous node. Updating their destinations restored the iPhone connection. The server logged requests from `rex-iphone` at 12:54 JST.
 
 </details>
