@@ -113,11 +113,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-EeuteWLgiHrvGY2grYmmPXb3CUeW7v3PzlIt5ulExys=",
+            "sha256": "sha256-aizaebk8Tpel5Vioa3iON+cJh+zzIqU+Uv0HkHxHmTM=",
             "type": "url",
-            "url": "https://github.com/shuntaka9576/shuntaka-dev/releases/download/2026.1228.3/shuntaka-aarch64-apple-darwin.tar.gz"
+            "url": "https://github.com/shuntaka9576/shuntaka-dev/releases/download/2026.1228.4/shuntaka-aarch64-apple-darwin.tar.gz"
         },
-        "version": "2026.1228.3"
+        "version": "2026.1228.4"
     },
     "shuntaka-markdown-skill": {
         "cargoLock": null,

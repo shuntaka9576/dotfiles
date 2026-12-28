@@ -65,10 +65,10 @@
   };
   shuntaka = {
     pname = "shuntaka";
-    version = "2026.1228.3";
+    version = "2026.1228.4";
     src = fetchurl {
-      url = "https://github.com/shuntaka9576/shuntaka-dev/releases/download/2026.1228.3/shuntaka-aarch64-apple-darwin.tar.gz";
-      sha256 = "sha256-EeuteWLgiHrvGY2grYmmPXb3CUeW7v3PzlIt5ulExys=";
+      url = "https://github.com/shuntaka9576/shuntaka-dev/releases/download/2026.1228.4/shuntaka-aarch64-apple-darwin.tar.gz";
+      sha256 = "sha256-aizaebk8Tpel5Vioa3iON+cJh+zzIqU+Uv0HkHxHmTM=";
     };
   };
   shuntaka-markdown-skill = {
