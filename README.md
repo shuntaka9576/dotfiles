@@ -114,7 +114,7 @@ Quit Rex (`Cmd+Q`) if it is running, then apply the tracked GUI preferences snap
 make rex-apply
 ```
 
-Home Manager [shares Rex server state](#rex-server-state) between the GUI and CLI. For iPhone timeouts, see [Rex: Reconnect an iPhone over Tailscale](#rex-tailscale-troubleshooting).
+Home Manager [shares Rex server state](#rex-server-state) between the GUI and CLI. To make Rex available after signing in, set up [macOS login items](#macos-login-items). For iPhone timeouts, see [Rex: Reconnect an iPhone over Tailscale](#rex-tailscale-troubleshooting).
 
 10. **Rex Agent Integration** (optional)
 
@@ -193,6 +193,40 @@ Complete any Keychain approval on the Mac. Keep the Mac awake, lock the screen a
 ```bash
 /usr/bin/security delete-generic-password -a shuntaka9576 -s github-ai-development
 ```
+
+### macOS Login Items
+
+Set these up manually once per macOS account on each Mac. `make switch` and `make rex-apply` leave login items unchanged.
+
+1. Open Figma once so it can install FigmaAgent.
+2. Go to [System Settings → General → Login Items & Extensions](https://support.apple.com/guide/mac-help/mh15189/mac) and check **Open at Login**.
+3. For each missing app below, click **+**, press `Cmd+Shift+G`, paste the path and confirm. Skip apps already listed.
+
+| App | Path |
+| --- | --- |
+| Rex | `/Applications/Rex.app` |
+| Aqua Voice | `/Applications/Aqua Voice.app` |
+| FigmaAgent | `~/Library/Application Support/Figma/FigmaAgent.app` |
+
+Rex also offers **Open Rex at login** in [Settings → General → Startup](https://www.superlogical.com/rex/docs/reference/mac-settings). Use either method once. Rex starts when you sign in to macOS.
+
+Verify that the output includes `Rex`, `Aqua Voice` and `FigmaAgent` in any order.
+
+```sh
+osascript -e 'tell application "System Events" to get name of every login item'
+```
+
+**App-managed helpers.** Allow these background items in macOS. The apps register them automatically, so skip adding them with **+**.
+
+| App | Setup | Enabled on this Mac |
+| --- | --- | --- |
+| 1Password | Enable **Start at login** and browser integration in 1Password settings. | 1Password Launcher and 1Password Browser Helper |
+| Tailscale | Enable **Start on Login** in Tailscale. Check **Serve over Tailscale** separately in Rex. | TailscaleLoginItemHelper-macsys |
+| Karabiner-Elements | Complete [keyboard setup](#hhkb-studio--aqua-voice) and allow its agents and daemons. | Console User Server, Core Service and VirtualHIDDevice Daemon |
+
+Use `sfltool dumpbtm` to inspect app-managed registrations under your user ID. Look for `enabled, allowed` on the relevant app or helper. The Rex Dock plug-in has its own entry.
+
+After enabling Rex, sign in again and run `rex --autostart=false server status` from another terminal before opening Rex manually. Check that Tailscale is running and the HTTPS address is unchanged.
 
 ### Manual Application Installation
 
@@ -663,7 +697,7 @@ Unresolved: when the older `cua_repl` entry was enabled with ChatGPT.app as its 
 <details>
 <summary>Rex: Reconnect an iPhone over Tailscale</summary>
 
-If Rex is unavailable after a restart, run `rex --autostart=false server status`. If the host ID changed or the name gained a `-1` suffix, verify the [shared state directory](#rex-server-state) before signing in again or editing grants. If Tailscale Ping succeeds but Rex times out, compare the live Rex node's IP with both TCP 443 grants. Ping alone does not verify access to HTTPS.
+If Rex is unavailable after a restart, first check [Open Rex at login](#macos-login-items) and run `rex --autostart=false server status`. If the host ID changed or the name gained a `-1` suffix, verify the [shared state directory](#rex-server-state) before signing in again or editing grants. If Tailscale Ping succeeds but Rex times out, compare the live Rex node's IP with both TCP 443 grants. Ping alone does not verify access to HTTPS.
 
 **Check the connection.**
 
