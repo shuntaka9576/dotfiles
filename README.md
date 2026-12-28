@@ -614,3 +614,18 @@ mise uninstall rust --all
 ```bash
 brew list --formula | xargs brew uninstall --force
 ```
+<details>
+<summary>Codex CLI: Chrome and Computer Use (macOS)</summary>
+
+Check:
+- In macOS System Settings, check ChatGPT's Google Chrome.app access under Privacy & Security → Files and Folders. In ChatGPT settings, check Google Chrome and retry; it showed "Installed" after access was allowed.
+- In ChatGPT settings → Computer use, check "Any app". Enabling it installed the Computer Use plugin in the tested setup.
+- Start a new Codex CLI session after changing settings. Use `/mcp` to inspect tool status; the existing session did not load Chrome or Computer Use in this test.
+- Check `~/.codex/config.toml` for `[mcp_servers.cua_repl]` and its `enabled` state. In the final test this older entry was disabled, while the separate Computer Use plugin worked; it is not evidence that enabling the entry is required.
+- Test Chrome with `example.com`, and Computer Use with a Finder screenshot and a click on an empty title-bar area.
+
+Observed with Codex CLI v0.179.0 in Rex: Chrome opened `example.com` and returned its title. Computer Use captured Finder and clicked its empty title bar once without error. The session reported `node_repl` connected and `cua_repl` disabled. Standalone pointer movement was not available in that test.
+
+Unresolved: when the older `cua_repl` entry was enabled with ChatGPT.app as its command, initialization failed with a connection-closed error. The cause and its relationship to [openai/codex#20851](https://github.com/openai/codex/issues/20851) are unconfirmed.
+
+</details>
