@@ -31,3 +31,7 @@ fetch.github = "nanaism/yomiyasu"
 [zenn-markdown-skill]
 src.github = "shuntaka9576/zenn-markdown-skill"
 fetch.github = "shuntaka9576/zenn-markdown-skill"
+
+[shuntaka]
+src.github = "shuntaka9576/shuntaka-dev"
+fetch.url = "https://github.com/shuntaka9576/shuntaka-dev/releases/download/$ver/shuntaka-aarch64-apple-darwin.tar.gz"

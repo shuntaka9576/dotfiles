@@ -104,6 +104,21 @@
         },
         "version": "v1.0.1"
     },
+    "shuntaka": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "shuntaka",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-EeuteWLgiHrvGY2grYmmPXb3CUeW7v3PzlIt5ulExys=",
+            "type": "url",
+            "url": "https://github.com/shuntaka9576/shuntaka-dev/releases/download/2026.1228.3/shuntaka-aarch64-apple-darwin.tar.gz"
+        },
+        "version": "2026.1228.3"
+    },
     "worktrunk": {
         "cargoLock": null,
         "date": null,

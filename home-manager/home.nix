@@ -41,6 +41,7 @@
     ./programs/pnpm/default.nix
     ./programs/rex/default.nix
     ./programs/rmux/default.nix
+    ./programs/shuntaka/default.nix
     ./programs/stylua/default.nix
     ./programs/tmux/default.nix
     ./programs/vhs/default.nix

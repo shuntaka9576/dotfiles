@@ -63,6 +63,14 @@
       sha256 = "sha256-B0ilobUlp6UUXu6+lVqIHkbFnxVu33eXZFf+F7ODoQU=";
     };
   };
+  shuntaka = {
+    pname = "shuntaka";
+    version = "2026.1228.3";
+    src = fetchurl {
+      url = "https://github.com/shuntaka9576/shuntaka-dev/releases/download/2026.1228.3/shuntaka-aarch64-apple-darwin.tar.gz";
+      sha256 = "sha256-EeuteWLgiHrvGY2grYmmPXb3CUeW7v3PzlIt5ulExys=";
+    };
+  };
   worktrunk = {
     pname = "worktrunk";
     version = "v0.85.1";
