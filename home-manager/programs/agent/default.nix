@@ -6,6 +6,7 @@
 let
   # Local skills managed in this repo
   localSkills = [
+    "arxiv-to-html"
     "git-git-commit"
     "git-create-pr"
     "github-ci-watch"
