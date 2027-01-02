@@ -20,15 +20,15 @@
   };
   gh-infra = {
     pname = "gh-infra";
-    version = "4b3c36d32afce54bc41f0df9dd772c3030cc193a";
+    version = "82be12c1b1ed47868409d76155b0e1b4f7a6fa16";
     src = fetchFromGitHub {
       owner = "babarot";
       repo = "gh-infra";
-      rev = "4b3c36d32afce54bc41f0df9dd772c3030cc193a";
+      rev = "82be12c1b1ed47868409d76155b0e1b4f7a6fa16";
       fetchSubmodules = false;
-      sha256 = "sha256-d7ILF8gwXx44wDGi9UaPZK6FRl78Tv0PQ0XcbZWB0no=";
+      sha256 = "sha256-/T+ISzLIQsvBdtfiqxSeLoV5n+N4DcM7XhdIV6B0+FY=";
     };
-    date = "2026-12-28";
+    date = "2027-01-01";
   };
   google-workspace-cli = {
     pname = "google-workspace-cli";
@@ -65,33 +65,33 @@
   };
   shuntaka = {
     pname = "shuntaka";
-    version = "2026.1228.8";
+    version = "2026.1229.1";
     src = fetchurl {
-      url = "https://github.com/shuntaka9576/shuntaka-dev/releases/download/2026.1228.8/shuntaka-aarch64-apple-darwin.tar.gz";
-      sha256 = "sha256-uZyt0t0qOgLaB+3R64nLLDm3BlICqIBCgwM7cLUZiaY=";
+      url = "https://github.com/shuntaka9576/shuntaka-dev/releases/download/2026.1229.1/shuntaka-aarch64-apple-darwin.tar.gz";
+      sha256 = "sha256-oXbkscyIwfW/vDXvh8gWEbT4d6CqDubhhNOO4jLZNWc=";
     };
   };
   shuntaka-markdown-skill = {
     pname = "shuntaka-markdown-skill";
-    version = "6f041a393669e6decd02d4c019561915d0db94d5";
+    version = "b2f2753fa1abc372c6e36bc0bcf866908f025fc3";
     src = fetchFromGitHub {
       owner = "shuntaka9576";
       repo = "shuntaka-dev";
-      rev = "6f041a393669e6decd02d4c019561915d0db94d5";
+      rev = "b2f2753fa1abc372c6e36bc0bcf866908f025fc3";
       fetchSubmodules = false;
-      sha256 = "sha256-uCldLne/nJ9pL5PObuGIaeUsl451OQ1H3w+1xwBlZac=";
+      sha256 = "sha256-eLMk8WR/NP1EM2PJ6Q6a8KqL6A+TMv218tQeQ7yriBs=";
     };
-    date = "2026-12-29";
+    date = "2027-01-02";
   };
   worktrunk = {
     pname = "worktrunk";
-    version = "v0.85.1";
+    version = "v0.86.0";
     src = fetchFromGitHub {
       owner = "max-sixty";
       repo = "worktrunk";
-      rev = "v0.85.1";
+      rev = "v0.86.0";
       fetchSubmodules = false;
-      sha256 = "sha256-O/UZ4wruEl4mifOHiBjv6YAzk0sHa5wEL+vrlYe/VXs=";
+      sha256 = "sha256-na/C5hbU79DGa8apJF6xsZo5aDo/b1f1m1Ygp96ThX4=";
     };
   };
   yomiyasu = {
